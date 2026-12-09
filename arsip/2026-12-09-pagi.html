@@ -1,0 +1,2937 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Berita Saham IDX - Sesi Pagi · 13.20–07.00 WIB</title>
+    <!-- Google Fonts: IBM Plex Sans & IBM Plex Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-page: #F4F6F9;
+            --bg-card: #FFFFFF;
+            --border-color: #E2E8F0;
+            --border-hover: #CBD5E1;
+            --text-main: #0F172A;
+            --text-secondary: #475569;
+            --text-muted: #94A3B8;
+            --blue-accent: #1D4ED8;
+            --blue-light: #EFF6FF;
+            --blue-border: #BFDBFE;
+            
+            /* Sentimen */
+            --pos-text: #1D4ED8;
+            --pos-bg: #EFF6FF;
+            --pos-border: #DBEAFE;
+            --net-text: #334155;
+            --net-bg: #F1F5F9;
+            --net-border: #E2E8F0;
+            --neg-text: #C2410C;
+            --neg-bg: #FFF7ED;
+            --neg-border: #FFEDD5;
+
+            --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --font-mono: 'IBM Plex Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+            --radius-pill: 9999px;
+            --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-page);
+            font-family: var(--font-sans);
+            color: var(--text-main);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            padding-bottom: 60px;
+        }
+
+        /* Container utama */
+        .container {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header.dashboard-header {
+            background-color: var(--bg-card);
+            border-bottom: 1px solid var(--border-color);
+            padding: 32px 0 24px;
+            margin-bottom: 24px;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .header-tag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            color: var(--blue-accent);
+            background-color: var(--blue-light);
+            border: 1px solid var(--blue-border);
+            padding: 4px 10px;
+            border-radius: var(--radius-pill);
+            margin-bottom: 8px;
+        }
+
+        h1.dashboard-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text-main);
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            margin-bottom: 6px;
+        }
+
+        .header-meta {
+            font-size: 14px;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .meta-session {
+            font-weight: 600;
+            color: var(--blue-accent);
+        }
+
+        /* Navigasi header: switcher sesi + tombol Berita Lama */
+        .header-nav {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .history-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 12px 16px;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            color: var(--text-secondary);
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            transition: all 0.15s ease;
+        }
+
+        .history-btn:hover {
+            border-color: var(--border-hover);
+            color: var(--text-main);
+        }
+
+        .history-btn.active {
+            color: var(--blue-accent);
+            border-color: var(--blue-accent);
+            background-color: var(--blue-light);
+        }
+
+        /* Switcher Sesi */
+        .session-switcher {
+            display: inline-flex;
+            background-color: var(--bg-page);
+            border: 1px solid var(--border-color);
+            padding: 4px;
+            border-radius: var(--radius-md);
+            gap: 4px;
+        }
+
+        .session-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            color: var(--text-secondary);
+            border-radius: var(--radius-sm);
+            transition: all 0.15s ease;
+        }
+
+        .session-btn:hover:not(.disabled):not(.active) {
+            background-color: rgba(255, 255, 255, 0.8);
+            color: var(--text-main);
+        }
+
+        .session-btn.active {
+            background-color: var(--bg-card);
+            color: var(--blue-accent);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+        }
+
+        .session-btn.disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+            color: var(--text-muted);
+        }
+
+        .status-tag {
+            font-size: 10px;
+            background-color: #E2E8F0;
+            color: #64748B;
+            padding: 2px 6px;
+            border-radius: var(--radius-pill);
+            font-weight: 500;
+        }
+
+        /* Kotak Statistik */
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .stat-box {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 16px 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-value {
+            font-size: 26px;
+            font-weight: 700;
+            font-family: var(--font-mono);
+            color: var(--text-main);
+            line-height: 1.1;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-top: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        /* Toolbar Kontrol (Pencarian & Filter) */
+        .toolbar {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 14px 18px;
+            margin-bottom: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .search-box {
+            position: relative;
+            flex: 1;
+            min-width: 260px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 10px 14px 10px 38px;
+            font-size: 14px;
+            font-family: var(--font-sans);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            outline: none;
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            transition: border-color 0.15s ease;
+        }
+
+        .search-input:focus {
+            border-color: var(--blue-accent);
+            background-color: #FFFFFF;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background-color: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            font-size: 13px;
+            font-weight: 500;
+            padding: 7px 14px;
+            border-radius: var(--radius-pill);
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--border-hover);
+            color: var(--text-main);
+        }
+
+        .filter-btn.active {
+            background-color: var(--blue-accent);
+            color: #FFFFFF;
+            border-color: var(--blue-accent);
+        }
+
+        /* Tata Letak Konten & Sidebar */
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 24px;
+            align-items: start;
+        }
+
+        /* Daftar Kartu Saham */
+        .stock-column {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            min-width: 0;
+        }
+
+        .stock-cards-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        /* Pilihan bulan di halaman Berita Lama */
+        .month-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 16px;
+        }
+
+        .month-btn {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            font-size: 13px;
+            font-weight: 600;
+            font-family: var(--font-sans);
+            padding: 7px 14px;
+            border-radius: var(--radius-pill);
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .month-btn:hover {
+            border-color: var(--border-hover);
+            color: var(--text-main);
+        }
+
+        .month-btn.active {
+            background-color: var(--blue-accent);
+            border-color: var(--blue-accent);
+            color: #FFFFFF;
+        }
+
+        .past-note {
+            font-size: 13px;
+            color: var(--text-secondary);
+            background-color: var(--bg-card);
+            border: 1px dashed var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 10px 14px;
+        }
+
+        .empty-state {
+            text-align: center;
+            color: var(--text-muted);
+            padding: 32px 16px;
+        }
+
+        .stock-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+        }
+
+        .stock-card:hover {
+            border-color: var(--border-hover);
+            box-shadow: var(--shadow-md);
+        }
+
+        .stock-card.hidden {
+            display: none !important;
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+
+        .ticker-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .ticker-code {
+            font-family: var(--font-mono);
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--blue-accent);
+            letter-spacing: -0.01em;
+            line-height: 1.1;
+        }
+
+        .company-name {
+            font-size: 13px;
+            color: var(--text-secondary);
+            font-weight: 500;
+            margin-top: 2px;
+        }
+
+        .badge-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .sentiment-pill {
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: var(--radius-pill);
+            display: inline-flex;
+            align-items: center;
+            letter-spacing: 0.02em;
+        }
+
+        .pill-positif {
+            background-color: var(--pos-bg);
+            color: var(--pos-text);
+            border: 1px solid var(--pos-border);
+        }
+
+        .pill-netral {
+            background-color: var(--net-bg);
+            color: var(--net-text);
+            border: 1px solid var(--net-border);
+        }
+
+        .pill-negatif {
+            background-color: var(--neg-bg);
+            color: var(--neg-text);
+            border: 1px solid var(--neg-border);
+        }
+
+        /* Aksi Korporasi: Buyback & Private Placement */
+        .action-pill {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: var(--radius-pill);
+            display: inline-flex;
+            align-items: center;
+            letter-spacing: 0.02em;
+        }
+
+        .pill-buyback {
+            background-color: #ECFDF5;
+            color: #047857;
+            border: 1px solid #A7F3D0;
+        }
+
+        .pill-pp {
+            background-color: #F5F3FF;
+            color: #6D28D9;
+            border: 1px solid #DDD6FE;
+        }
+
+        .filter-action-btn.btn-buyback:hover, .filter-action-btn.btn-buyback.active {
+            background-color: #047857 !important;
+            border-color: #047857 !important;
+            color: #FFFFFF !important;
+        }
+
+        .pill-lapkeu {
+            background-color: #FFF7ED;
+            color: #C2410C;
+            border: 1px solid #FED7AA;
+        }
+
+        .filter-action-btn.btn-lapkeu:hover, .filter-action-btn.btn-lapkeu.active {
+            background-color: #C2410C !important;
+            border-color: #C2410C !important;
+            color: #FFFFFF !important;
+        }
+
+        .filter-action-btn.btn-pp:hover, .filter-action-btn.btn-pp.active {
+            background-color: #6D28D9 !important;
+            border-color: #6D28D9 !important;
+            color: #FFFFFF !important;
+        }
+
+        .count-badge {
+            font-size: 12px;
+            font-weight: 500;
+            background-color: var(--bg-page);
+            color: var(--text-secondary);
+            padding: 4px 10px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-color);
+        }
+
+        /* Ringkasan AI Box */
+        .summary-box {
+            background-color: #F8FAFC;
+            border-left: 3px solid var(--blue-accent);
+            border-radius: 4px var(--radius-sm) var(--radius-sm) 4px;
+            padding: 12px 14px;
+            margin-bottom: 16px;
+        }
+
+        .summary-header {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--blue-accent);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 4px;
+        }
+
+        .summary-text {
+            font-size: 13.5px;
+            color: var(--text-main);
+            line-height: 1.5;
+        }
+
+        /* Bagian Berita */
+        .card-news-section {
+            border-top: 1px solid var(--border-color);
+            padding-top: 12px;
+        }
+
+        .section-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 8px;
+        }
+
+        .news-list {
+            list-style: none;
+            margin-bottom: -10px;
+        }
+
+        /* Item di halaman lain diberi hidden="until-found"; display hanya untuk item yang tampil
+           agar browser tetap bisa menyembunyikannya dan Ctrl+F tetap bisa menemukannya */
+        .news-item:not([hidden]) {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            margin-bottom: 10px;
+        }
+
+        .news-link {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-main);
+            text-decoration: none;
+            line-height: 1.4;
+            transition: color 0.15s ease;
+        }
+
+        .news-link:hover {
+            color: var(--blue-accent);
+            text-decoration: underline;
+        }
+
+        .news-meta {
+            font-size: 11.5px;
+            color: var(--text-secondary);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .cat-tag {
+            font-size: 10.5px;
+            font-weight: 600;
+            color: var(--blue-accent);
+            background-color: var(--blue-light);
+            border-radius: var(--radius-pill);
+            padding: 1px 8px;
+        }
+
+        .news-source {
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .news-dot {
+            color: var(--text-muted);
+        }
+
+        /* Paginasi berita per emiten */
+        .pager {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 4px;
+            margin-top: 14px;
+        }
+
+        .pager-btn {
+            min-width: 30px;
+            height: 30px;
+            padding: 0 8px;
+            font-size: 12.5px;
+            font-weight: 600;
+            font-family: var(--font-sans);
+            color: var(--text-secondary);
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .pager-btn:hover:not(:disabled):not(.active) {
+            border-color: var(--border-hover);
+            color: var(--text-main);
+        }
+
+        .pager-btn.active {
+            background-color: var(--blue-accent);
+            border-color: var(--blue-accent);
+            color: #FFFFFF;
+        }
+
+        .pager-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .pager-gap {
+            color: var(--text-muted);
+            padding: 0 2px;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .side-widget {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 18px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .widget-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-main);
+            letter-spacing: -0.01em;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Widget Top 5 Progress Bar */
+        .rank-item {
+            margin-bottom: 12px;
+        }
+
+        .rank-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .rank-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12.5px;
+            margin-bottom: 4px;
+        }
+
+        .rank-ticker {
+            font-family: var(--font-mono);
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .rank-count {
+            color: var(--text-secondary);
+            font-size: 11.5px;
+        }
+
+        .progress-track {
+            height: 6px;
+            background-color: var(--bg-page);
+            border-radius: var(--radius-pill);
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background-color: var(--blue-accent);
+            border-radius: var(--radius-pill);
+        }
+
+        /* Widget Rekap Sentimen */
+        .sentiment-recap-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            text-align: center;
+        }
+
+        .recap-box {
+            padding: 10px 6px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .recap-box.box-pos {
+            background-color: var(--pos-bg);
+            border: 1px solid var(--pos-border);
+        }
+
+        .recap-box.box-net {
+            background-color: var(--net-bg);
+            border: 1px solid var(--net-border);
+        }
+
+        .recap-box.box-neg {
+            background-color: var(--neg-bg);
+            border: 1px solid var(--neg-border);
+        }
+
+        .recap-num {
+            font-size: 20px;
+            font-weight: 700;
+            font-family: var(--font-mono);
+            line-height: 1.1;
+        }
+
+        .recap-box.box-pos .recap-num { color: var(--pos-text); }
+        .recap-box.box-net .recap-num { color: var(--net-text); }
+        .recap-box.box-neg .recap-num { color: var(--neg-text); }
+
+        .recap-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+
+        /* Widget Arsip */
+        .archive-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            max-height: 280px;
+            overflow-y: auto;
+        }
+
+        .archive-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 10px;
+            background-color: var(--bg-page);
+            border: 1px solid transparent;
+            border-radius: var(--radius-sm);
+            text-decoration: none;
+            color: var(--text-main);
+            font-size: 12.5px;
+            transition: all 0.15s ease;
+        }
+
+        .archive-item:hover {
+            background-color: #FFFFFF;
+            border-color: var(--border-color);
+        }
+
+        .archive-item.active {
+            background-color: var(--blue-light);
+            border-color: var(--blue-border);
+            color: var(--blue-accent);
+            font-weight: 600;
+        }
+
+        .archive-badge {
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: var(--radius-pill);
+            font-weight: 600;
+        }
+
+        .badge-pagi {
+            background-color: #E0E7FF;
+            color: #3730A3;
+        }
+
+        .badge-siang {
+            background-color: #FEF3C7;
+            color: #92400E;
+        }
+
+        .empty-archive {
+            font-size: 12px;
+            color: var(--text-muted);
+            text-align: center;
+            padding: 12px 0;
+        }
+
+        /* Footer & Catatan Kaki */
+        footer.dashboard-footer {
+            margin-top: 48px;
+            text-align: center;
+            font-size: 12.5px;
+            color: var(--text-secondary);
+            border-top: 1px solid var(--border-color);
+            padding-top: 24px;
+        }
+
+        .disclaimer {
+            background-color: #FFFBEB;
+            border: 1px solid #FEF3C7;
+            color: #92400E;
+            padding: 10px 16px;
+            border-radius: var(--radius-sm);
+            display: inline-block;
+            margin-bottom: 12px;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        /* Responsive Breakpoints (Mobile Friendly) */
+        @media (max-width: 900px) {
+            .main-layout {
+                grid-template-columns: 1fr;
+            }
+            .sidebar {
+                order: 2;
+            }
+            .stock-column {
+                order: 1;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .stat-grid {
+                grid-template-columns: 1fr;
+            }
+            .header-top {
+                flex-direction: column;
+            }
+            .header-nav {
+                width: 100%;
+            }
+            .session-switcher {
+                width: 100%;
+                justify-content: stretch;
+            }
+            .history-btn {
+                width: 100%;
+                justify-content: center;
+            }
+            .session-btn {
+                flex: 1;
+                justify-content: center;
+            }
+            h1.dashboard-title {
+                font-size: 24px;
+            }
+            .toolbar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .filter-buttons {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Halaman -->
+    <header class="dashboard-header">
+        <div class="container">
+            <div class="header-top">
+                <div>
+                    <span class="header-tag">RANGKUMAN PAGI</span>
+                    <h1 class="dashboard-title">Berita Saham Hari Ini</h1>
+                    <div class="header-meta">
+                        <span class="meta-session">Sesi Pagi · 13.20–07.00 WIB</span>
+                        <span>•</span>
+                        <span>Update: 09 Dec 2026, 18:03 WIB</span>
+                    </div>
+                </div>
+
+                <!-- Pemindah Sesi (Pagi / Siang) + tombol Berita Lama terpisah -->
+                <div class="header-nav">
+                    <div class="session-switcher">
+                        <a href="#" class="session-btn active"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg> Sesi Pagi</a><a href="../arsip/2026-12-09-siang.html" class="session-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg> Sesi Siang</a>
+                    </div>
+                    <a href="../makro.html" class="history-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> Makro</a>
+                    <a href="../berita-lama.html" class="history-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg> Berita Lama</a>
+                </div>
+            </div>
+
+            <!-- Tiga Kotak Angka Ringkasan -->
+            <div class="stat-grid">
+                <div class="stat-box">
+                    <span class="stat-value" id="statNews">226</span>
+                    <span class="stat-label">Total Berita Disaring</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-value" id="statStocks">42</span>
+                    <span class="stat-label">Saham IDX Dibahas</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-value" id="statSources">20</span>
+                    <span class="stat-label">Sumber Berita Aktif</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        
+
+        <!-- Toolbar Pencarian & Filter Sentimen Interaktif -->
+        <div class="toolbar">
+            <div class="search-box">
+                <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input type="text" id="searchInput" class="search-input" placeholder="Cari kode saham, nama emiten, atau judul berita (misal: BBCA, Bank Mandiri, dividen)...">
+            </div>
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">Semua (<span class="filter-count">42</span>)</button>
+                <button class="filter-btn" data-filter="Positif">Positif (<span class="filter-count">0</span>)</button>
+                <button class="filter-btn" data-filter="Netral">Netral (<span class="filter-count">42</span>)</button>
+                <button class="filter-btn" data-filter="Negatif">Negatif (<span class="filter-count">0</span>)</button>
+                <button class="filter-btn filter-action-btn btn-buyback" data-filter="buyback">🎯 Buyback (<span class="filter-count">3</span>)</button>
+                <button class="filter-btn filter-action-btn btn-pp" data-filter="pp">⚡ Private Placement (<span class="filter-count">1</span>)</button>
+                <button class="filter-btn filter-action-btn btn-lapkeu" data-filter="lapkeu">📊 Laporan Keuangan (<span class="filter-count">1</span>)</button>
+            </div>
+        </div>
+
+        <!-- Tata Letak Utama -->
+        <main class="main-layout">
+            <!-- Kolom Kiri: Kartu Saham -->
+            <div class="stock-column">
+                
+                <section class="stock-cards-list" id="stockCardsContainer">
+                    
+        <article class="stock-card" data-code="ADRO" data-name="adaro energy indonesia tbk." data-sentiment="Netral" data-has-buyback="false" data-has-pp="false" data-has-lapkeu="false">
+            <div class="card-top">
+                <div class="ticker-group">
+                    <span class="ticker-code">ADRO</span>
+                    <span class="company-name" title="Adaro Energy Indonesia Tbk.">Adaro Energy Indonesia Tbk.</span>
+                </div>
+                <div class="badge-group">
+                    
+                    <span class="sentiment-pill pill-netral">Netral</span>
+                    <span class="count-badge">5 Berita</span>
+                </div>
+            </div>
+            
+            <div class="card-news-section">
+                <div class="section-label">Berita Terkait:</div>
+                <ul class="news-list">
+                    
+            <li class="news-item">
+                <a href="https://news.google.com/rss/articles/CBMiZEFVX3lxTE01LW5UeHdzaVhtdW1qWllkQkpxQzRjV09ZMkJOT2hVNkZ5cURXSWNNbDB4TklydmtjbDRnR1V3ekZzZVBaRUU3aGNmTDZGM3IyTXZFcVI2eFJFLTVpM2RyVHFDa3U?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">
+                    ADRO di Ujung Tanduk - investor.id
+                </a>
+                <div class="news-meta">
+                    <span class="news-source">Investor.id via Google News</span>
+                    <span class="news-dot">•</span>
+                    <span class="news-time">2026-12-09 06:11 WIB</span>
+                </div>
+            </li>
+            
+            <li class="news-item">
+                <a href="https://news.google.com/rss/articles/CBMipgFBVV95cUxQaF9PYkRGcXFSVzlkLWxyS2lpXzJWbEJ1TXZmRV9WN0w1bEZtMldmajdYSFlYV0Q5WjhNT0EtdVo3Z0QxUGt6dnBWWlZzMnhrczFDRGM3WE1hX1RBcnZhZWFpTGlLUk9nb0FJSjYySlM3dnI3VFBMMFVQV2xIdzZBUm9hVXl3WHJFOHJBYVNVdFJHdTNvRnRNRFBlT3lrcUpwSWhpR2dR?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">
+                    Cum Date, ADRO Tebar Dividen Interim Rp 223,3 Per Saham Dengan Yield 8,7% - KONTAN
+                </a>
+                <div class="news-meta">
+                    <span class="news-source">Kontan via Google News</span>
+                    <span class="news-dot">•</span>
+                    <span class="news-time">2026-12-09 05:42 WIB</span>
+                </div>
+            </li>
+            
+            <li class="news-item">
+                <a href="https://news.google.com/rss/articles/CBMirgFBVV95cUxOMDVsSUhVVjYxR2VVeGlyblo0UkIyVExIMTRKVy1STzU5dWRDcG1xN3M3N0FXYk5PZVZpZTdXaUU3eWFkZ1M1ZHhnZ2NvS21iQ0pUUEZ5N1p6S2VpY3NPU09Ob0hhclA2X3pFVzI0bnRVQUdTQ3ZrQ3gyMEp5ZkE4enhyaGcxbEw0SzdPWG5SYnFILUl5dWJhOHFCR21FQlNTZjZIZFhxVkw0Z19IRkE?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">
+                    Indeks Bisnis-27 Ditutup Menguat Ditopang Laju ADRO & TLKM Cs - Bisnis.com - Market
+                </a>
+                <div class="news-meta">
+                    <span class="news-source">Bisnis.com via Google News</span>
+                    <span class="news-dot">•</span>
+                    <span class="news-time">2026-12-08 16:24 WIB</span>
+                </div>
+            </li>
+            
+            <li class="news-item">
+                <a href="https://news.google.com/rss/articles/CBMigAFBVV95cUxOSDk1Nmwta0hSaVFHRzhuSmJfNUtFb3hWM0c1VVhhYVJFdnUyTldvWnJ2ZE9ZU1Q4S2ZmeVpudFNMTVRxNzBEUFA3MklMTzMxMFdYY0ZoVVd2Q1BiOGtEU3gwZTBUVWZzbElTZUQwWkFrSmdQQWdnZDQtZkU0WjRtUw?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">
+                    Saham ADRO Kini Alamtri Resources: Profil Bisnis Baru, Kinerja 2026, dan Jadwal Dividen Interim - Ajaib
+                </a>
+                <div class="news-meta">
+                    <span class="news-source">Google News (Topik: Saham)</span>
+                    <span class="news-dot">•</span>
+                    <span class="news-time">2026-12-08 14:27 WIB</span>
+                </div>
+            </li>
+            
+            <li class="news-item" hidden="until-found">
+                <a href="https://news.google.com/rss/articles/CBMitAFBVV95cUxQRU1ZWnU2VEVlVXBhbE1pV1hsOUdUTk5WUmxMWjhveGp1dmN0V2NBN0hFWXNwYnZ6V2F2NDB5RThDX091dGZzdUZ6SzI3ZndFMEl5bUFJZEM4Z3kzYVNOajJDeHdKcmYteHVKYlR3b0kzWHM3a3cwYmdzTlhDY1IwTXlaQXFKV2VsSTYyM0JzNGtoV0xTVnl5aVJBOU9JblE4VTdsUG9Ud3o2YlhQN0hCVzJFYjk?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">
+                    ADRO Diramal Cuan hingga 2027, Intip Kisi-Kisi Target Sahamnya - Bisnis Indonesia Premium
+                </a>
+                <div class="news-meta">
+                    <span class="news-source">Bisnis.com via Google News</span>
+                    <span class="news-dot">•</span>
+                    <span class="news-time">2026-12-08 14:21 WIB</span>
+                </div>
+            </li>
+            
+                </ul>
+            </div>
+        </article>
+        
+        <article class="stock-card" data-code="GMFI" data-name="garuda maintenance facility ae" data-sentiment="Netral" data-has-buyback="false" data-has-pp="false" data-has-lapkeu="false">
+            <div class="card-top">
+                <div class="ticker-group">
+                    <span class="ticker-code">GMFI</span>
+                    <span class="company-name" title="Garuda Maintenance Facility Ae">Garuda Maintenance Facility Ae</span>
+                </div>
+                <div class="badge-group">
+                    
+                    <span class="sentiment-pill pill-netral">Netral</span>
+                    <span class="count-badge">4 Berita</span>
+                </div>
+            </div>
+            
+            <div class="card-news-section">
+                <div class="section-label">Berita Terkait:</div>
+                <ul class="news-list">
+                    
+            <li class="news-item">
+                <a href="https://news.google.com/rss/articles/CBMixgFBVV95cUxObklkY2duRnlmSjFnbFJYMXRCd3FxX1FLdGNFOE8zVUJycUNMcm9wRjQ4azJ1b2hTQ3lvVWQ4UzVDX2hiZ0pYbHJVRURYTDVhSW5laDRENXo3Q2dHeXI5dDVyN2xxMW1EY2dUZDA0OE1XTWxobXZRZnltR20ydnFSRncxVFhJZEF1Tk9TNG9MMjhPTjlLVS1TM2ZxbVU5c2dtbVFzSDRtSXVMNEt2MndUUVZ3Z0h3M1dIR25kS09tQ2lyVWRNWFHSAcsBQVVfeXFMUHc5THlXeXpFdTJhU05jWXFDN28waEhoNzdqZ0RCRHR5bjBfMWc1VlNlNG04YjY3TjR4VGl4Y0lPb0hGUU1NT21kdkZIMG1ycFVLbGFCdlVIcmJxUnVXdUtabWQ4TDJvSTlyQklESUtYd0FpNC10X1M3SlpjQnlzcmNCU0pLV3hBNGlQN3duSnk3OVVDYmdzSDUtamFzWGZWblBmUEtXSnB3V25NZV94ZGV0Qi0xSTRMVzhIeTJVUmxSc0dFdk95X1hCTjA?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">
+                    Perkuat Modal dan Tingkatkan Free Float, RUPSLB GMFI Setujui Rights Issue 22 Miliar Saham - IDX Channel
+                </a>
+                <div class="news-meta">
+                    <span class="news-source">IDX Channel via Google News</span>
+                    <span class="news-dot">•</span>
+                    <span class="news-time">2026-12-09 06:20 WIB</span>
+                </div>
+            </li>
+            
+            <li class="news-item">
+                <a href="https://news.google.com/rss/articles/CBMiigFBVV95cUxOYXpVNEpFb0NpQlIwNU1GdzhOcXlTNVJVTDMxcG5KS05IbFotSkdkZXc4V2pwY0p4UVZqSUpIM0VsYUhxZHZ4WXY5OWJUSUhwOEdqMkw5X3k1REpGVVljUjFLbDZiVHdqVkJIMGVvX0VxX25LaElkQl83bWRDeS1jYkdIbGZNRmZqenc?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">
+                    GMFI Kantongi Restu untuk Menggelar Rights Issue - KONTAN
+                </a>
+                <div class="news-meta">
+                    <span class="news-source">Kontan via Google News</span>
+                    <span class="news-dot">•</span>
+                    <span class="news-time">2026-12-09 06:02 WIB</span>
+                </div>
+            </li>
+            
+            <li class="news-item">
+                <a href="https://news.google.com/rss/articles/CBMiwAFBVV95cUxQOVVvNTc5VE1zY1JFR3d4aGlpazBKeGJka1c4blNGMHB3OVlFeUZ2bjA3RU94RDJNZ0ZjVEo0SWJzWXNoNG92YU9fSU9jclNOX01KUE52ckc2QklvSFA3ZXdCc2tqaHlwTzd2a2hHMjZPRV9GbG5icVV0c3NCdy1iTDlUbU9UbzRnZ3hPaXh6RG9JSjd4OUpROUhQUmEzajVOOHM0bmZVcm52eGpWZnRrZEJURDhhUERyVFJzWTR0RXU?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">
+                    GMFI Raih Restu Rights Issue 22,02 Miliar Saham, Perkuat Modal & Free Float - Bisnis.com - Market
+                </a>
+                <div class="news-meta">
+                    <span class="news-source">Bisnis.com via Google News</span>
+                    <span class="news-dot">•</span>
+                    <span class="news-time">2026-12-08 14:59 WIB</span>
+                </div>
+            </li>
+            
+            <li class="news-item">
+                <a href="https://news.google.com/rss/articles/CBMikAFBVV95cUxOUGFxUDd0bU1aQ1BvYlBTTzB1V211N0MtNzlRMlFLcDlQQVljcUtsQ3V1Z2tWdzhVdVBERERuODlUeGw2ZkJYdksxWTJHSXREWjdvOFp6bXJ3WWNXUE5KQ3k2OFpFNElOdGk2M1g3RmU4ZmhzMklUTFBaZGg1U056RWdLaHA3RHNVMUFXYjRJNE0?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">
+                    Dapat Restu RUPSLB, GMFI akan Terbitkan 22 Miliar Saham Baru - Emitennews.com
+                </a>
+                <div class="news-meta">
+                    <span class="news-source">Emitennews via Google News</span>
+                    <span class="news-dot">•</span>
+                    <span class="news-time">2026-12-08 13:53 WIB</span>
+                </div>
+            </li>
+            
+                </ul>
+            </div>
+        </article>
+        
+        <article class="stock-card" data-code="BMRI" data-name="bank mandiri (persero) tbk." data-sentiment="Netral" data-has-buyback="false" data-has-pp="false" data-has-lapkeu="false">
+            <div class="card-top">
+                <div class="ticker-group">
+                    <span class="ticker-code">BMRI</span>
+                    <span class="company-name" title="Bank Mandiri (Persero) Tbk.">Bank Mandiri (Persero) Tbk.</span>
+                </div>
+                <div class="badge-group">
+                    
+                    <span class="sentiment-pill pill-netral">Netral</span>
+                    <span class="count-badge">3 Berita</span>
+                </div>
+            </div>
+            
+            <div class="card-news-section">
+                <div class="section-label">Berita Terkait:</div>
+                <ul class="news-list">
+                    
+            <li class="news-item">
+                <a href="https://news.google.com/rss/articles/CBMiogFBVV95cUxQZGxiRi13Yk1vTmZLa0tJQVQ5YlJIQlZpZHlvLUlKdGJXVXNjRnRjQm5rTTJNUElVVm1qbWZpZGt6ZnZGVlppOFRIZzJlM29MUzZ4NEVKTkJFVG11d3EyTzNCckhBOHJzUTVGZ1pvbExQYy1PS1BlQ29kVlNGenJ5VnFpd2ptT3g2R1RLc3FBcUpObWJYQXo2LVlfOWwya1NXY2fSAZoBQVVfeXFMUDExZ2RtVTBOZlRyWEN2WWdnWWNKd0UtRTI2R01aaHcyaVFzaE5HbXRwalBIN2Jtcmo3VjIyX0hDMXpoa1djTzlSWFB2VkFFWTBmNDRoSHQwUzE0bi1ReTVubjdBb1dlZmQ3ZjhiTE1HYmdOMlgyRnFUVzhRRzFjTnV0UkJzMWlCRnJqNHFESnJwVEkyMlVPa2pRdw?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">
+                    Cermati Rekomendasi Teknikal Saham BMRI, UNVR, ASII untuk Rabu (9/12) - kontan.co.id
+                </a>
+                <div class="news-meta">
+                    <span class="news-source">Kontan via Google News</span>
+                    <span class="news-dot">•</span>
+                    <span class="news-time">2026-12-09 06:00 WIB</span>
+                </div>
+            </li>
+            
+            <li class="news-item">
+                <a href="https://news.google.com/rss/articles/CBMinwFBVV95cUxQNW90cFZxNTgyTEhsWWZKNGR3T1JkY0RxSG8xUS1iN1dnWUFOUkdySDVJd190U0VkYU8teE9SSFZQcFpuOFlrdlgtQmtCYzFZNlBxVFhYTEVzdS1KWU5UMzNYTnNEZzNHZ3BlRjJNZDVVSFRjUVVBX3VrNk9FbU1XSkFESS13eG9INjhCcWJNTHYzVVZxbFFPVXVOUTB1LU0?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">
+                    BERITA POPULER: Kabar Dividen BBNI hingga Potensi Cuan Saham BMRI - investor.id
+                </a>
+                <div class="news-meta">
+                    <span class="news-source">Investor.id via Google News</span>
+                    <span class="news-dot">•</span>
+                    <span class="news-time">2026-12-09 05:05 WIB</span>
+                </div>
+            </li>
+            
+            <li class="news-item">
+                <a href="https://news.google.com/rss/articles/CBMitgFBVV95cUxONGxhYWJJcXllSnRCTlRmR182Z2VKdTFlaWhvdThUWk9zTmh3MDZhZF84WUROMklWNlJCMlBPdFlaekVVS3REekZIaU9EX3VNUlFLa1lTOVlvVGxtRGlOTjNYeHp5elBGOHVPVll1MFhqSGp3eW40S2kzTGZnWTV0cXlwWDV5MDQyemh1ZWRfOUxORzRXTHhxR2hERmhVM1RISi1Ea0hPWlJtV3NCZ2FhWl9Kak9pUdIBrwFBVV95cUxNcXdSMWV1aTFBNmF5bk9aRWpCbDhlbThMbFkyZG5oRWp6blF6dTVaX21QVTJCRWJ1RkJDcFNFUWt0X1B6QnozQmlPejYwdFZ4NTRvVTBEOU52U1U1Yy05Y05tdThIVjd5aFQ0Nmppbm5KVXJWNVQ3UHJBX1EzQ2tpcnJhaFRXTmhDNW9yc0tHWmhoQnJJWXd4YndaU3VpX2I0akpvSzYwZnhNZWxLUTVz?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">
+                    Asing Borong Saham BBCA, Ramai-Ramai Jual BBRI, BMRI dan BBNI di Sesi I Selasa (8/12) - kontan.co.id
+                </a>
+                <div class="news-meta">
+                    <span class="news-source">Kontan via Google News</span>
+                    <span class="news-dot">•</span>
+                    <span class="news-time">2026-12-08 13:23 WIB</span>
+                </div>
+            </li>
+            
+                </ul>
+            </div>
+        </article>
+        
+        <article class="stock-card" data-code="TAPG" data-name="triputra agro persada tbk." data-sentiment="Netral" data-has-buyback="true" data-has-pp="false" data-has-lapkeu="false">
+            <div class="card-top">
+                <div class="ticker-group">
+                    <span class="ticker-code">TAPG</span>
+                    <span class="company-name" title="Triputra Agro Persada Tbk.">Triputra Agro Persada Tbk.</span>
+                </div>
+                <div class="badge-group">
+                    <span class="action-pill pill-buyback" title="Aksi Korporasi: Buyback Saham">🎯 Buyback</span>
+                    <span class="sentiment-pill pill-netral">Netral</span>
+                    <span class="count-badge">3 Berita</span>
+                </div>
+            </div>
+            
+            <div class="card-news-section">
+                <div class="section-label">Berita Terkait:</div>
+                <ul class="news-list">
+                    
+            <li class="news-item">
+                <a href="https://news.google.com/rss/articles/CBMipAFBVV95cUxPWk5HSUJNOEgtaDRRQ3JHbmNVZk5vaVU4ajExOUJvTl9Yd2hVR2tZY1dIUFpTQ18wSFNLRmY5akxvVHRVVU0zTEZPSTExdkVXc1d5blo5ZGphQ2ZhaTl3YUxtS0FKMjhNdlJweHBTX1ZsOXpDa0JYRUZGZ0ZUV2RWNVk5eF9XMXA2dFF1M0pRZzlHRTJaS25qMmJQRlJBM1FtREVnSg?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">
+                    IHSG Hari Ini -0,10%: Saham Grup Bakrie Menguat, ERAA Siapkan Buyback Rp150 Miliar – TAPG Akuisisi Lahan Sawit Rp75,8 Miliar - Ajaib
+                </a>
+                <div class="news-meta">
+                    <span class="news-source">Google News (Topik: Saham)</span>
+                    <span class="news-dot">•</span>
+                    <span class="news-time">2026-12-08 23:33 WIB</span>
+                </div>
+            </li>
+            
+            <li class="news-item">
+                <a href="https://news.google.com/rss/articles/CBMiwAFBVV95cUxQSTFPaGw4bWJwcTk5ZzBMZjVCTEVuMklnWWhBa2ltbzZ1TTRoVkpVRDlzU2IyRTRPS2lnWFFTQWVfMjhXUXVCOU9KRmR0V1o2WURPdDVJVjBJalhLT2JiU2g1WF9pckQtMkRoU1FmUHhab2liMVIwNlRpM1czNVdtbVI4U3lNc3VBUmx2akoyYkxtWWFrdGFkalp2QzItUzVCTE9MZ3NSN2JfOWxwVE05ZlRCRVFENF9mMU9WM0JjSi0?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">
+                    Ekspansi Bisnis, TAPG Gelontorkan Rp75,78 Miliar untuk Akuisisi Dua Perusahaan Sekaligus - Pasardana
+                </a>
+                <div class="news-meta">
+                    <span class="news-source">Pasardana.id via Google News</span>
+                    <span class="news-dot">•</span>
+                    <span class="news-time">2026-12-08 17:34 WIB</span>
+                </div>
+            </li>
+            
+            <li class="news-item">
+                <a href="https://news.google.com/rss/articles/CBMiwAFBVV95cUxQNWdJVVVvY1JRc1QwZktackNuSnVOVHNnbjZaZzFtaTNrTG1fWF9qY3UwTXdlVmUwRFBUckFxT2o3SW9XYzJwakdsbEM3akhHdUJXRlhSSDhtT0Y5Z0tHZnBnd0ZkZEtycWNuRzhSMzFOdVkxSGlTSDBOQklxUUZveUJtZHZ6a29KYlJLTjdhTHdLYzVnc0pXWnRKOXQ3aDJrSzJocTUtRWRBRy1EeW1RVzRzcVl0TnF5RDdieVRyWWzSAcYBQVVfeXFMTnYzcDFWdXQ4U0ljYjF5blpiSlY0RUZHY2JiVUVHNm1LM2puR2JoT0F4UVUxcTIteEs0NjRqcEtsM3lhc2w2alNZTHZHT3laN1pqek1reUNlbjh2bFdGM1p6NkVwYndOVkRxeDY4WFViSElmMXROcG1saHF6Vm9nX19JcTJMT3hWMzlMQUhnQTEyN3QtamJ0YnpFTVVVcmdJam5YWXExWTc5dk9CS0N0TzBKTThMYmpNVkRac2lGSU5sb2pjT3ln?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">
+                    TAPG Caplok Dua Perusahaan Sawit Melalui Anak Usahanya, Nilai Transaksi Rp75,78 Miliar - IDX Channel
+                </a>
+                <div class="news-meta">
+                    <span class="news-source">IDX Channel via Google News</span>
+                    <span class="news-dot">•</span>
+                    <span class="news-time">2026-12-08 17:30 WIB</span>
+                </div>
+            </li>
+            
+                </ul>
+            </div>
+        </article>
+        
+        <article class="stock-card" data-code="BBRI" data-name="bank rakyat indonesia (persero" data-sentiment="Netral" data-has-buyback="false" data-has-pp="false" data-has-lapkeu="false">
+            <div class="card-top">
+                <div class="ticker-group">
+                    <span class="ticker-code">BBRI</span>
+                    <span class="company-name" title="Bank Rakyat Indonesia (Persero">Bank Rakyat Indonesia (Persero</span>
+                </div>
+                <div class="badge-group">
+                    
+                    <span class="sentiment-pill pill-netral">Netral</span>
+                    <span class="count-badge">3 Berita</span>
+                </div>
+            </div>
+            
+            <div class="card-news-section">
+                <div class="section-label">Berita Terkait:</div>
+                <ul class="news-list">
+                    
+            <li class="news-item">
+                <a href="https://news.google.com/rss/articles/CBMic0FVX3lxTE1iVGIwOUNMckdsY3BvNlV6bFZibEM2QjdsbF9DbGdiM3FsaDRPVmwwYWhDZ196ajQwMjh2emRNYUNaUmRPenlQWlVRTlpyWVhzQWR6MGJKZ0lPUlYtU2RlNXpIRWpGTDlsQXE1X2huS3gtSUk?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">
+                    Beda Nasib antara BBCA dan BBRI - investor.id
+                </a>
+                <div class="news-meta">
+                    <span class="news-source">Investor.id via Google News</span>
+                    <span class="news-dot">•</span>
+                    <span class="news-time">2026-12-08 20:36 WIB</span>
+                </div>
+            </li>
+            
+            <li class="news-item">
+                <a href="https://news.google.com/rss/articles/CBMitgFBVV95cUxQc1VxdkRxWllpSGNrVWNhb2wzUXgwMDAwYV9rZnQ2YzVrbTVuSnFsako2NlZSZ1ZBTFJ3eWctM1AwRTh0YS1lMlMtelBLY2VyNlY5Z2NCcmY2LXhfSGgwYXk0YUJWSWtTUVBOcVdOWFhFSksySkZndktaeTZ6TUpOYTUwcDlpdUQ5QzVxZE10NGZVbXk4Q21mM1Nnci1lSURFN0ZFX3BqTWFsOFVFSEgxakliS0J1dw?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">
+                    IHSG Ditutup Melemah 0,1% ke 5.352, Saham BREN hingga BBRI Terkoreksi - Bisnis.com - Market
+                </a>
+                <div class="news-meta">
+                    <span class="news-source">Bisnis.com via Google News</span>
+                    <span class="news-dot">•</span>
+                    <span class="news-time">2026-12-08 16:21 WIB</span>
+                </div>
+            </li>
+            
+            <li class="news-item">
+                <a href="https://news.google.com/rss/articles/CBMitgFBVV95cUxONGxhYWJJcXllSnRCTlRmR182Z2VKdTFlaWhvdThUWk9zTmh3MDZhZF84WUROMklWNlJCMlBPdFlaekVVS3REekZIaU9EX3VNUlFLa1lTOVlvVGxtRGlOTjNYeHp5elBGOHVPVll1MFhqSGp3eW40S2kzTGZnWTV0cXlwWDV5MDQyemh1ZWRfOUxORzRXTHhxR2hERmhVM1RISi1Ea0hPWlJtV3NCZ2FhWl9Kak9pUdIBrwFBVV95cUxNcXdSMWV1aTFBNmF5bk9aRWpCbDhlbThMbFkyZG5oRWp6blF6dTVaX21QVTJCRWJ1RkJDcFNFUWt0X1B6QnozQmlPejYwdFZ4NTRvVTBEOU52U1U1Yy05Y05tdThIVjd5aFQ0Nmppbm5KVXJWNVQ3UHJBX1EzQ2tpcnJhaFRXTmhDNW9yc0tHWmhoQnJJWXd4YndaU3VpX2I0akpvSzYwZnhNZWxLUTVz?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">
+                    Asing Borong Saham BBCA, Ramai-Ramai Jual BBRI, BMRI dan BBNI di Sesi I Selasa (8/12) - kontan.co.id
+                </a>
+                <div class="news-meta">
+                    <span class="news-source">Kontan via Google News</span>
+                    <span class="news-dot">•</span>
+                    <span class="news-time">2026-12-08 13:23 WIB</span>
+                </div>
+            </li>
+            
+                </ul>
+            </div>
+        </article>
+        
+        <article class="stock-card" data-code="SMCB" data-name="solusi bangun indonesia tbk." data-sentiment="Netral" data-has-buyback="true" data-has-pp="false" data-has-lapkeu="false">
+            <div class="card-top">
+                <div class="ticker-group">
+                    <span class="ticker-code">SMCB</span>
+                    <span class="company-name" title="Solusi Bangun Indonesia Tbk.">Solusi Bangun Indonesia Tbk.</span>
+                </div>
+                <div class="badge-group">
+                    <span class="action-pill pill-buyback" title="Aksi Korporasi: Buyback Saham">🎯 Buyback</span>
+                    <span class="sentiment-pill pill-netral">Netral</span>
+                    <span class="count-badge">3 Berita</span>
+                </div>
+            </div>
+            
+            <div class="card-news-section">
+                <div class="section-label">Berita Terkait:</div>
+                <ul class="news-list">
+                    
+            <li class="news-item">
+                <a href="https://news.google.com/rss/articles/CBMisAFBVV95cUxOZ2NiRjdMeTNrcVdpYk5RdkNmOHNuVm9nemNzd3p4UWZ4QlJycVQ4YW14SkxFMWF2Ry02d0ZsSi0zNGJEZWozaW1seWk4aTgyTkFBdHdqSnQtczh0QnI4UWROTXV1dFRNWWZmQ2pKdlQ0Z09ldzZvWnd5NkNMS1JCQW55ZlRLMWpZTXdqdmJldE45Z3FtZFhJRW5SejdubXhjUEhNR0x4VnNtRkxTQmV6atIBqAFBVV95cUxPNVE5N2E2bWNzSllDTk1EeDZneTc2OVFWbHlNZ1l2cmJrdFk1NGVKUU10R05Td29ZRmg1V1dDVlp2WTlaOFdfVUh5ZnNoMTRPY1ZNczRIdFZWTkQ2M19Wa2F1THhkazlUQ0NfM25wSlF6R2JyTXBmV0Q2UnltVkpBa2pDQTNVbWhuNkN5UHpweHduc3B4aU0tVXFKY1NhSTV5SUhGSlBzYmg?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">
+                    Bakal Go Private, Solusi Bangun (SMCB) Tawarkan Buyback Saham Rp 960 per Saham - kontan.co.id
+                </a>
+                <div class="news-meta">
+                    <span class="news-source">Kontan via Google News</span>
+                    <span class="news-dot">•</span>
+                    <span class="news-time">2026-12-08 20:04 WIB</span>
+                </div>
+            </li>
+            
+            <li class="news-item">
+                <a href="https://news.google.com/rss/articles/CBMiuwFBVV95cUxPdjJ4MjY1UWRFb3ZjQVE0dU5mYlVtTE5pU3RvWFlBR1FReG41R1pieFZUdjJ5VVR2dk9TWUJSR1JhTmlUcC1DT0R5THpqRjdrazljd0x0cHFxa2JuLXZrSFcxSC00XzVMZlpodEhSXzBpeXVSTWpHTkpNbk5GVVdub3pxaEpNYW9ZbXY4LW1NM1BRZkpmaUNua3VXbWduc0RnSExlRGpBdnp1dmZUeW4yVUc3Tnp1V0xQcTMw0gGzAUFVX3lxTE0yU0V4RG04djhxQXhXRTJmampyeURHSlNwWlZzMWpTS0M4dl9JQ0l3Ykw1N1NuMXJicGM2c3NST2FfcjdIRGlqTFhYVFVyYjlHV0ROR0RWNHY0OGUxSVlNUFNKd2NQMVNjMU5VZFlaY1RLSGFiRzFNeHRScWFvTnZpNXlKQ0FSb1RmOTdMV0hROEJIdXFSVWNaX2pjdVhMRkZLMkRsckJicTBib1Rhb25Va2E0?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">
+                    Delisting dari BEI, SMCB akan Beli Saham Publik dengan Harga Tinggi, Di Atas Suspensi - kontan.co.id
+                </a>
+                <div class="news-meta">
+                    <span class="news-source">Kontan via Google News</span>
+                    <span class="news-dot">•</span>
+                    <span class="news-time">2026-12-08 19:46 WIB</span>
+                </div>
+            </li>
+            
+            <li class="news-item">
+                <a href="https://news.google.com/rss/articles/CBMiqAFBVV95cUxOMm5pZzM0S1p6dXBkUFlsTi00OG8wbmdIZWY4aHlpWnZYb2ZhTkNQaGNiVFBHaEwzMkxDQXhzT1dSNkRNbTVJc25VTFAwbWxuV0c1dkx4MXVSbC1ldWcxekQzOWo3aTZmX1VaRGpaOWVCT19mNE5xcHhON2NpRy1adXBCVm85S1dKX21zSjVjdnRsUXo5UTVKOE9ZOWkxZUIxN2FKZ1Q3Z1c?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">
+                    Delisting, SMCB Tetapkan Harga Buyback Rp960 per Saham - Bisnis.com - Market
+                </a>
+                <div class="news-meta">
+                    <span class="news-source">Bisnis.com via Google News</span>
+                    <span class="news-dot">•</span>
+                    <span class="news-time">2026-12-08 16:50 WIB</span>
+                </div>
+            </li>
+            
+                </ul>
+            </div>
+        </article>
+        
+        <article class="stock-card" data-code="DEWA" data-name="darma henwa tbk" data-sentiment="Netral" data-has-buyback="false" data-has-pp="false" data-has-lapkeu="false">
+            <div class="card-top">
+                <div class="ticker-group">
+                    <span class="ticker-code">DEWA</span>
+                    <span class="company-name" title="Darma Henwa Tbk">Darma Henwa Tbk</span>
+                </div>
+                <div class="badge-group">
+                    
+                    <span class="sentiment-pill pill-netral">Netral</span>
+                    <span class="count-badge">2 Berita</span>
+                </div>
+            </div>
+            
+            <div class="card-news-section">
+                <div class="section-label">Berita Terkait:</div>
+                <ul class="news-list">
+                    
+            <li class="news-item">
+                <a href="https://news.google.com/rss/articles/CBMiuAFBVV95cUxPOE5rWXkzUXRxUkVZUjFsNEdXYl9Xc2NxMmFVS1V1MmpOZUFqcGF1dkE2Y1JKVFd2MzVpVkl5amNOVE5XNDFBWGdaMnNaWnltajBTZHljdnV4a1A2SWJZVUNkWlpmUTliYk5PeXJBS05TamFsRENCN3lwVDQyYjRBeV9jSFFiRVFiNUw1eVNWRk96eGpPOFRoU0dsYUwzQ0RQY1FERUMwb3NCOFlSM21BR3NoSnU5TU5L0gG-AUFVX3lxTE1XSzRzR3hXd05PSm9LUkVyTFV3Y0dqNmZnVEJIdEhSaklTMlNKOG1pYnJRblNmWTh6cXluRTZkSXRHQUpQaTduTnlub3ExSm13bld6cldBWDl6NUhHNTl3bG9zSjhXZEpjVEljWmgwbk5sNTZoOUJkbEhoWUVXY1lXYzhFUkd6bEVpWHIySVdzMUJOTzhrTjc3TTJCb25tTTRaczZSMThUZ000d3QzZ3lRQU5PVmJacFdpNDUyaGc?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">
+                    IHSG Diproyeksikan Turun, Saham DEWA hingga ISAT Jadi Rekomendasi - Katadata.co.id
+                </a>
+                <div class="news-meta">
+                    <span class="news-source">Katadata via Google News</span>
+                    <span class="news-dot">•</span>
+                    <span class="news-time">2026-12-09 06:36 WIB</span>
+                </div>
+            </li>
+            
+            <li class="news-item">
+                <a href="https://news.google.com/rss/articles/CBMioAFBVV95cUxPM25oeFJ5eWhnSmNaajVXVERLT1RYUzMzSFBESGx5TUg1bHhxNklET2ZMRjQ5aUdqWWtkQTRMMlM1ZUNhQTZ0RHl2TVFnSDU3am56NkVRaGE5SUVwMGRpX3RjWmx1UzgxMmtGbUVtNFNRTThvSXA0VzZVM0hyaHB4TEFaRW9pNE1XNjlBQXp2ejJwZXZLOENkdmtwZDBmNU810gGYAUFVX3lxTE04MWp2XzlDUFlUWlpOUTd2a0lMaWowVm1Fa1d0TWdPcFZPdkJSY01kVnBuWGVkSDlqUnZ2M05HZ2xYbldtclItT1NRV1dGZzlaakliTy1PemtpRnRsNlkwaFhydHlwOTh5Qm1SSHRYd1lzODBjYk5fQ3lpUGxzY19oRlFBRDd4RzlZVWNuTVNrNUE0N0RENmJV?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">
+                    DEWA Raih Kontrak Rp 4,19 Triliun dari PTBA, Ini Prospek Sahamnya - kontan.co.id
+                </a>
+                <div class="news-meta">
+                    <span class="news-source">Kontan via Google News</span>
+                    <span class="news-dot">•</span>
+                    <span class="news-time">2026-12-08 18:21 WIB</span>
+                </div>
+            </li>
+            
+                </ul>
+            </div>
+        </article>
+        
+        <article class="stock-card" data-code="TRUK" data-name="guna timur raya tbk." data-sentiment="Netral" data-has-buyback="false" data-has-pp="false" data-has-lapkeu="false">
+            <div class="card-top">
+                <div class="ticker-group">
+                    <span class="ticker-code">TRUK</span>
+                    <span class="company-name" title="Guna Timur Raya Tbk.">Guna Timur Raya Tbk.</span>
+                </div>
+                <div class="badge-group">
+                    
+                    <span class="sentiment-pill pill-netral">Netral</span>
+                    <span class="count-badge">2 Berita</span>
+                </div>
+            </div>
+            
+            <div class="card-news-section">
+                <div class="section-label">Berita Terkait:</div>
+                <ul class="news-list">
+                    
+            <li class="news-item">
+                <a href="https://news.google.com/rss/articles/CBMijAFBVV95cUxPR2xPbHJUcFg3bGJRY2p4a1pnbVhSRmx4Q3pIT1p6VVVNSVlkdjhncUxwWnRJUEFYSzlHZnZTSk1LTTRjZWh3ckNpOEFERGFteDBjUGdJV1U0ZkxKS2d6dHdER1pnVENlQ1BpeGNSUGp1S0xRaVpmVnZ2M0lpQVNEQmRCWmNCTmVJTFlNYQ?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">
+                    Saham TRUK Kembali Diperdagangkan, BEI Cabut Suspensi Hari Ini - StockWatch.id
+                </a>
+                <div class="news-meta">
+                    <span class="news-source">Stockwatch.id via Google News</span>
+                    <span class="news-dot">•</span>
+                    <span class="news-time">2026-12-09 05:54 WIB</span>
+                </div>
+            </li>
+            
+            <li class="news-item">
+                <a href="https://news.google.com/rss/articles/CBMiigFBVV95cUxPc3ZHbDZqSDhfck9kQ3FNUzc4cVpQTHE5OGZyWGVuc2tiZVNBREktVWhmc0ZzSEluNWlRTE1OS3ZZaG1odmNTZUdvUXdZUm9PNE1CbzI3ZGRWbkp6MEw2bkV0cG9KMkxYcjY1Z0xZbU1LeUtHWUg4ZVdQWTFoRXNuRXRTU25ldnhKWnc?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">
+                    BEI Suspensi Khusus Saham TRUE & Lepas Gembok Saham TRUK - Emitennews.com
+                </a>
+                <div class="news-meta">
+                    <span class="news-source">Laporan Keuangan: Lapkeu via Google News</span>
+                    <span class="news-dot">•</span>
+                    <span class="news-time">2026-12-08 22:37 WIB</span>
+                </div>
+            </li>
+            
+                </ul>
+            </div>
+        </article>
+        
+        <article class="stock-card" data-code="BBNI" data-name="bank negara indonesia (persero" data-sentiment="Netral" data-has-buyback="false" data-has-pp="false" data-has-lapkeu="false">
+            <div class="card-top">
+                <div class="ticker-group">
+                    <span class="ticker-code">BBNI</span>
+                    <span class="company-name" title="Bank Negara Indonesia (Persero">Bank Negara Indonesia (Persero</span>
+                </div>
+                <div class="badge-group">
+                    
+                    <span class="sentiment-pill pill-netral">Netral</span>
+                    <span class="count-badge">2 Berita</span>
+                </div>
+            </div>
+            
+            <div class="card-news-section">
+                <div class="section-label">Berita Terkait:</div>
+                <ul class="news-list">
+                    
+            <li class="news-item">
+                <a href="https://news.google.com/rss/articles/CBMinwFBVV95cUxQNW90cFZxNTgyTEhsWWZKNGR3T1JkY0RxSG8xUS1iN1dnWUFOUkdySDVJd190U0VkYU8teE9SSFZQcFpuOFlrdlgtQmtCYzFZNlBxVFhYTEVzdS1KWU5UMzNYTnNEZzNHZ3BlRjJNZDVVSFRjUVVBX3VrNk9FbU1XSkFESS13eG9INjhCcWJNTHYzVVZxbFFPVXVOUTB1LU0?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">
+                    BERITA POPULER: Kabar Dividen BBNI hingga Potensi Cuan Saham BMRI - investor.id
+                </a>
+                <div class="news-meta">
+                    <span class="news-source">Investor.id via Google News</span>
+                    <span class="news-dot">•</span>
+                    <span class="news-time">2026-12-09 05:05 WIB</span>
+                </div>
+            </li>
+            
+            <li class="news-item">
+                <a href="https://news.google.com/rss/articles/CBMitgFBVV95cUxONGxhYWJJcXllSnRCTlRmR182Z2VKdTFlaWhvdThUWk9zTmh3MDZhZF84WUROMklWNlJCMlBPdFlaekVVS3REekZIaU9EX3VNUlFLa1lTOVlvVGxtRGlOTjNYeHp5elBGOHVPVll1MFhqSGp3eW40S2kzTGZnWTV0cXlwWDV5MDQyemh1ZWRfOUxORzRXTHhxR2hERmhVM1RISi1Ea0hPWlJtV3NCZ2FhWl9Kak9pUdIBrwFBVV95cUxNcXdSMWV1aTFBNmF5bk9aRWpCbDhlbThMbFkyZG5oRWp6blF6dTVaX21QVTJCRWJ1RkJDcFNFUWt0X1B6QnozQmlPejYwdFZ4NTRvVTBEOU52U1U1Yy05Y05tdThIVjd5aFQ0Nmppbm5KVXJWNVQ3UHJBX1EzQ2tpcnJhaFRXTmhDNW9yc0tHWmhoQnJJWXd4YndaU3VpX2I0akpvSzYwZnhNZWxLUTVz?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">
+                    Asing Borong Saham BBCA, Ramai-Ramai Jual BBRI, BMRI dan BBNI di Sesi I Selasa (8/12) - kontan.co.id
+                </a>
+                <div class="news-meta">
+                    <span class="news-source">Kontan via Google News</span>
+                    <span class="news-dot">•</span>
+                    <span class="news-time">2026-12-08 13:23 WIB</span>
+                </div>
+            </li>
+            
+                </ul>
+            </div>
+        </article>
+        
+        <article class="stock-card" data-code="ERAA" data-name="erajaya swasembada tbk." data-sentiment="Netral" data-has-buyback="true" data-has-pp="false" data-has-lapkeu="false">
+            <div class="card-top">
+                <div class="ticker-group">
+                    <span class="ticker-code">ERAA</span>
+                    <span class="company-name" title="Erajaya Swasembada Tbk.">Erajaya Swasembada Tbk.</span>
+                </div>
+                <div class="badge-group">
+                    <span class="action-pill pill-buyback" title="Aksi Korporasi: Buyback Saham">🎯 Buyback</span>
+                    <span class="sentiment-pill pill-netral">Netral</span>
+                    <span class="count-badge">2 Berita</span>
+                </div>
+            </div>
+            
+            <div class="card-news-section">
+                <div class="section-label">Berita Terkait:</div>
+                <ul class="news-list">
+                    
+            <li class="news-item">
+                <a href="https://news.google.com/rss/articles/CBMipAFBVV95cUxPWk5HSUJNOEgtaDRRQ3JHbmNVZk5vaVU4ajExOUJvTl9Yd2hVR2tZY1dIUFpTQ18wSFNLRmY5akxvVHRVVU0zTEZPSTExdkVXc1d5blo5ZGphQ2ZhaTl3YUxtS0FKMjhNdlJweHBTX1ZsOXpDa0JYRUZGZ0ZUV2RWNVk5eF9XMXA2dFF1M0pRZzlHRTJaS25qMmJQRlJBM1FtREVnSg?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">
+                    IHSG Hari Ini -0,10%: Saham Grup Bakrie Menguat, ERAA Siapkan Buyback Rp150 Miliar – TAPG Akuisisi Lahan Sawit Rp75,8 Miliar - Ajaib
+                </a>
+                <div class="news-meta">
+                    <span class="news-source">Google News (Topik: Saham)</span>
+                    <span class="news-dot">•</span>
+                    <span class="news-time">2026-12-08 23:33 WIB</span>
+                </div>
+            </li>
+            
+            <li class="news-item">
+                <a href="https://news.google.com/rss/articles/CBMiswFBVV95cUxQc0ZNNDB1cFgwU2p6ZUZDS3FyQklDRnAwdE5YaFlERGpKV1dFTTVMYzVUdm1LcXVWT1Qtcm52ZjFZS1R6VHZRNWZkTXl6WWZpRWpIanN1Y2FHVlVnVkJ6Z2JTXzJRZ3ZIYjljdFhVSEdraVlrbW50RmdnT092TnNrVy1wTU5KVU1qMHlGelhVOExkdFVhMEFVWEhFQ28wbXNDcXowMnNPQWVxMEstWW9Vcm9BNA?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">
+                    ERAA Siapkan Buyback Saham Rp150 Miliar, Mulai 9 Desember 2026 - Bisnis.com - Market
+                </a>
+                <div class="news-meta">
+                    <span class="news-source">Bisnis.com via Google News</span>
+                    <span class="news-dot">•</span>
+                    <span class="news-time">2026-12-08 18:26 WIB</span>
+                </div>
+            </li>
+            
+                </ul>
+            </div>
+        </article>
+        
+        <article class="stock-card" data-code="BBCA" data-name="bank central asia tbk." data-sentiment="Netral" data-has-buyback="false" data-has-pp="false" data-has-lapkeu="false">
+            <div class="card-top">
+                <div class="ticker-group">
+                    <span class="ticker-code">BBCA</span>
+                    <span class="company-name" title="Bank Central Asia Tbk.">Bank Central Asia Tbk.</span>
+                </div>
+                <div class="badge-group">
+                    
+                    <span class="sentiment-pill pill-netral">Netral</span>
+                    <span class="count-badge">2 Berita</span>
+                </div>
+            </div>
+            
+            <div class="card-news-section">
+                <div class="section-label">Berita Terkait:</div>
+                <ul class="news-list">
+                    
+            <li class="news-item">
+                <a href="https://news.google.com/rss/articles/CBMic0FVX3lxTE1iVGIwOUNMckdsY3BvNlV6bFZibEM2QjdsbF9DbGdiM3FsaDRPVmwwYWhDZ196ajQwMjh2emRNYUNaUmRPenlQWlVRTlpyWVhzQWR6MGJKZ0lPUlYtU2RlNXpIRWpGTDlsQXE1X2huS3gtSUk?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">
+                    Beda Nasib antara BBCA dan BBRI - investor.id
+                </a>
+                <div class="news-meta">
+                    <span class="news-source">Investor.id via Google News</span>
+                    <span class="news-dot">•</span>
+                    <span class="news-time">2026-12-08 20:36 WIB</span>
+                </div>
+            </li>
+            
+            <li class="news-item">
+                <a href="https://news.google.com/rss/articles/CBMitgFBVV95cUxONGxhYWJJcXllSnRCTlRmR182Z2VKdTFlaWhvdThUWk9zTmh3MDZhZF84WUROMklWNlJCMlBPdFlaekVVS3REekZIaU9EX3VNUlFLa1lTOVlvVGxtRGlOTjNYeHp5elBGOHVPVll1MFhqSGp3eW40S2kzTGZnWTV0cXlwWDV5MDQyemh1ZWRfOUxORzRXTHhxR2hERmhVM1RISi1Ea0hPWlJtV3NCZ2FhWl9Kak9pUdIBrwFBVV95cUxNcXdSMWV1aTFBNmF5bk9aRWpCbDhlbThMbFkyZG5oRWp6blF6dTVaX21QVTJCRWJ1RkJDcFNFUWt0X1B6QnozQmlPejYwdFZ4NTRvVTBEOU52U1U1Yy05Y05tdThIVjd5aFQ0Nmppbm5KVXJWNVQ3UHJBX1EzQ2tpcnJhaFRXTmhDNW9yc0tHWmhoQnJJWXd4YndaU3VpX2I0akpvSzYwZnhNZWxLUTVz?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">
+                    Asing Borong Saham BBCA, Ramai-Ramai Jual BBRI, BMRI dan BBNI di Sesi I Selasa (8/12) - kontan.co.id
+                </a>
+                <div class="news-meta">
+                    <span class="news-source">Kontan via Google News</span>
+                    <span class="news-dot">•</span>
+                    <span class="news-time">2026-12-08 13:23 WIB</span>
+                </div>
+            </li>
+            
+                </ul>
+            </div>
+        </article>
+        
+        <article class="stock-card" data-code="ISAT" data-name="indosat tbk." data-sentiment="Netral" data-has-buyback="false" data-has-pp="false" data-has-lapkeu="false">
+            <div class="card-top">
+                <div class="ticker-group">
+                    <span class="ticker-code">ISAT</span>
+                    <span class="company-name" title="Indosat Tbk.">Indosat Tbk.</span>
+                </div>
+                <div class="badge-group">
+                    
+                    <span class="sentiment-pill pill-netral">Netral</span>
+                    <span class="count-badge">1 Berita</span>
+                </div>
+            </div>
+            
+            <div class="card-news-section">
+                <div class="section-label">Berita Terkait:</div>
+                <ul class="news-list">
+                    
+            <li class="news-item">
+                <a href="https://news.google.com/rss/articles/CBMiuAFBVV95cUxPOE5rWXkzUXRxUkVZUjFsNEdXYl9Xc2NxMmFVS1V1MmpOZUFqcGF1dkE2Y1JKVFd2MzVpVkl5amNOVE5XNDFBWGdaMnNaWnltajBTZHljdnV4a1A2SWJZVUNkWlpmUTliYk5PeXJBS05TamFsRENCN3lwVDQyYjRBeV9jSFFiRVFiNUw1eVNWRk96eGpPOFRoU0dsYUwzQ0RQY1FERUMwb3NCOFlSM21BR3NoSnU5TU5L0gG-AUFVX3lxTE1XSzRzR3hXd05PSm9LUkVyTFV3Y0dqNmZnVEJIdEhSaklTMlNKOG1pYnJRblNmWTh6cXluRTZkSXRHQUpQaTduTnlub3ExSm13bld6cldBWDl6NUhHNTl3bG9zSjhXZEpjVEljWmgwbk5sNTZoOUJkbEhoWUVXY1lXYzhFUkd6bEVpWHIySVdzMUJOTzhrTjc3TTJCb25tTTRaczZSMThUZ000d3QzZ3lRQU5PVmJacFdpNDUyaGc?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">
+                    IHSG Diproyeksikan Turun, Saham DEWA hingga ISAT Jadi Rekomendasi - Katadata.co.id
+                </a>
+                <div class="news-meta">
+                    <span class="news-source">Katadata via Google News</span>
+                    <span class="news-dot">•</span>
+                    <span class="news-time">2026-12-09 06:36 WIB</span>
+                </div>
+            </li>
+            
+                </ul>
+            </div>
+        </article>
+        
+        <article class="stock-card" data-code="UNVR" data-name="unilever indonesia tbk." data-sentiment="Netral" data-has-buyback="false" data-has-pp="false" data-has-lapkeu="false">
+            <div class="card-top">
+                <div class="ticker-group">
+                    <span class="ticker-code">UNVR</span>
+                    <span class="company-name" title="Unilever Indonesia Tbk.">Unilever Indonesia Tbk.</span>
+                </div>
+                <div class="badge-group">
+                    
+                    <span class="sentiment-pill pill-netral">Netral</span>
+                    <span class="count-badge">1 Berita</span>
+                </div>
+            </div>
+            
+            <div class="card-news-section">
+                <div class="section-label">Berita Terkait:</div>
+                <ul class="news-list">
+                    
+            <li class="news-item">
+                <a href="https://news.google.com/rss/articles/CBMiogFBVV95cUxQZGxiRi13Yk1vTmZLa0tJQVQ5YlJIQlZpZHlvLUlKdGJXVXNjRnRjQm5rTTJNUElVVm1qbWZpZGt6ZnZGVlppOFRIZzJlM29MUzZ4NEVKTkJFVG11d3EyTzNCckhBOHJzUTVGZ1pvbExQYy1PS1BlQ29kVlNGenJ5VnFpd2ptT3g2R1RLc3FBcUpObWJYQXo2LVlfOWwya1NXY2fSAZoBQVVfeXFMUDExZ2RtVTBOZlRyWEN2WWdnWWNKd0UtRTI2R01aaHcyaVFzaE5HbXRwalBIN2Jtcmo3VjIyX0hDMXpoa1djTzlSWFB2VkFFWTBmNDRoSHQwUzE0bi1ReTVubjdBb1dlZmQ3ZjhiTE1HYmdOMlgyRnFUVzhRRzFjTnV0UkJzMWlCRnJqNHFESnJwVEkyMlVPa2pRdw?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">
+                    Cermati Rekomendasi Teknikal Saham BMRI, UNVR, ASII untuk Rabu (9/12) - kontan.co.id
+                </a>
+                <div class="news-meta">
+                    <span class="news-source">Kontan via Google News</span>
+                    <span class="news-dot">•</span>
+                    <span class="news-time">2026-12-09 06:00 WIB</span>
+                </div>
+            </li>
+            
+                </ul>
+            </div>
+        </article>
+        
+        <article class="stock-card" data-code="ASII" data-name="astra international tbk." data-sentiment="Netral" data-has-buyback="false" data-has-pp="false" data-has-lapkeu="false">
+            <div class="card-top">
+                <div class="ticker-group">
+                    <span class="ticker-code">ASII</span>
+                    <span class="company-name" title="Astra International Tbk.">Astra International Tbk.</span>
+                </div>
+                <div class="badge-group">
+                    
+                    <span class="sentiment-pill pill-netral">Netral</span>
+                    <span class="count-badge">1 Berita</span>
+                </div>
+            </div>
+            
+            <div class="card-news-section">
+                <div class="section-label">Berita Terkait:</div>
+                <ul class="news-list">
+                    
+            <li class="news-item">
+                <a href="https://news.google.com/rss/articles/CBMiogFBVV95cUxQZGxiRi13Yk1vTmZLa0tJQVQ5YlJIQlZpZHlvLUlKdGJXVXNjRnRjQm5rTTJNUElVVm1qbWZpZGt6ZnZGVlppOFRIZzJlM29MUzZ4NEVKTkJFVG11d3EyTzNCckhBOHJzUTVGZ1pvbExQYy1PS1BlQ29kVlNGenJ5VnFpd2ptT3g2R1RLc3FBcUpObWJYQXo2LVlfOWwya1NXY2fSAZoBQVVfeXFMUDExZ2RtVTBOZlRyWEN2WWdnWWNKd0UtRTI2R01aaHcyaVFzaE5HbXRwalBIN2Jtcmo3VjIyX0hDMXpoa1djTzlSWFB2VkFFWTBmNDRoSHQwUzE0bi1ReTVubjdBb1dlZmQ3ZjhiTE1HYmdOMlgyRnFUVzhRRzFjTnV0UkJzMWlCRnJqNHFESnJwVEkyMlVPa2pRdw?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">
+                    Cermati Rekomendasi Teknikal Saham BMRI, UNVR, ASII untuk Rabu (9/12) - kontan.co.id
+                </a>
+                <div class="news-meta">
+                    <span class="news-source">Kontan via Google News</span>
+                    <span class="news-dot">•</span>
+                    <span class="news-time">2026-12-09 06:00 WIB</span>
+                </div>
+            </li>
+            
+                </ul>
+            </div>
+        </article>
+        
+        <article class="stock-card" data-code="TOWR" data-name="sarana menara nusantara tbk." data-sentiment="Netral" data-has-buyback="false" data-has-pp="false" data-has-lapkeu="false">
+            <div class="card-top">
+                <div class="ticker-group">
+                    <span class="ticker-code">TOWR</span>
+                    <span class="company-name" title="Sarana Menara Nusantara Tbk.">Sarana Menara Nusantara Tbk.</span>
+                </div>
+                <div class="badge-group">
+                    
+                    <span class="sentiment-pill pill-netral">Netral</span>
+                    <span class="count-badge">1 Berita</span>
+                </div>
+            </div>
+            
+            <div class="card-news-section">
+                <div class="section-label">Berita Terkait:</div>
+                <ul class="news-list">
+                    
+            <li class="news-item">
+                <a href="https://news.google.com/rss/articles/CBMiugFBVV95cUxNSjFuVFNUVGZVUHJ5U3BLWmdxOVpPd2Z4Zl9OZ1dDWGlYSUF2LWYzR2ZFWkY1MHlQel9zU2d5MGMwODJDbWlJcE91NnREMkdqRk5YSlBuaEpRRUNTamc2Y21oVktMMGNJU0pwOVdYelkzclRUbjM2SFhuNzBuS2NvQVliQk9Ic3ZjRXBCazNtNmVaeHh1OGk0T1EzQnF3ZS1XUUZuZnJ0b2s3VC11WWNkNUZKY0hibTVtRXc?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">
+                    Emiten Menara Grup Djarum (TOWR) Tebar Dividen Interim, Ini Jadwalnya - Bisnis.com - Market
+                </a>
+                <div class="news-meta">
+                    <span class="news-source">Bisnis.com via Google News</span>
+                    <span class="news-dot">•</span>
+                    <span class="news-time">2026-12-09 05:46 WIB</span>
+                </div>
+            </li>
+            
+                </ul>
+            </div>
+        </article>
+        
+        <article class="stock-card" data-code="DKFT" data-name="central omega resources tbk." data-sentiment="Netral" data-has-buyback="false" data-has-pp="false" data-has-lapkeu="false">
+            <div class="card-top">
+                <div class="ticker-group">
+                    <span class="ticker-code">DKFT</span>
+                    <span class="company-name" title="Central Omega Resources Tbk.">Central Omega Resources Tbk.</span>
+                </div>
+                <div class="badge-group">
+                    
+                    <span class="sentiment-pill pill-netral">Netral</span>
+                    <span class="count-badge">1 Berita</span>
+                </div>
+            </div>
+            
+            <div class="card-news-section">
+                <div class="section-label">Berita Terkait:</div>
+                <ul class="news-list">
+                    
+            <li class="news-item">
+                <a href="https://news.google.com/rss/articles/CBMiqAFBVV95cUxQQXoxYnBXX2dXalNpZGthcXpod2kzS05aR09fSjV6RnI1REFHbEZxVHR0ZTdBRjFqbjdyVm9tNy05NzZKUndIRWYtc0V2M0lEUU9oNGJ1S3FKSDJkdWxpcmxteGNUNXQ5UzVRSG16MFBCYkRlTV80SE5pSFhzN1B6elNDRE4yM3dyTVBBbzFaMFY2S3BLRzlSS3hTMTNsbmRGQ2VqTWNNLWLSAaABQVVfeXFMTTVrWkkxY3pmNElTclI2ZDlNcTVmUU9pY0w3dFBzNDZkMktFTExNanUxN1NkWlEtNTZvWFZfZzIwUDdRRmpITnJpZHRTRTYycng4aHFCb2UycTlfaTg2akZYc1ZjOUdXeVp6bFN0N3lRRHA0VkRGdWhCMk1Fc1ZjcUExYUVKdWc0R1lGTVBPejVzYkE2dDRGdUVYTWpDaWxHOA?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">
+                    IHSG Berpeluang Rebound Rabu (9/12), Cek Rekomendasi Saham DKFT, INDF, UNTR - kontan.co.id
+                </a>
+                <div class="news-meta">
+                    <span class="news-source">Kontan via Google News</span>
+                    <span class="news-dot">•</span>
+                    <span class="news-time">2026-12-09 05:15 WIB</span>
+                </div>
+            </li>
+            
+                </ul>
+            </div>
+        </article>
+        
+        <article class="stock-card" data-code="INDF" data-name="indofood sukses makmur tbk." data-sentiment="Netral" data-has-buyback="false" data-has-pp="false" data-has-lapkeu="false">
+            <div class="card-top">
+                <div class="ticker-group">
+                    <span class="ticker-code">INDF</span>
+                    <span class="company-name" title="Indofood Sukses Makmur Tbk.">Indofood Sukses Makmur Tbk.</span>
+                </div>
+                <div class="badge-group">
+                    
+                    <span class="sentiment-pill pill-netral">Netral</span>
+                    <span class="count-badge">1 Berita</span>
+                </div>
+            </div>
+            
+            <div class="card-news-section">
+                <div class="section-label">Berita Terkait:</div>
+                <ul class="news-list">
+                    
+            <li class="news-item">
+                <a href="https://news.google.com/rss/articles/CBMiqAFBVV95cUxQQXoxYnBXX2dXalNpZGthcXpod2kzS05aR09fSjV6RnI1REFHbEZxVHR0ZTdBRjFqbjdyVm9tNy05NzZKUndIRWYtc0V2M0lEUU9oNGJ1S3FKSDJkdWxpcmxteGNUNXQ5UzVRSG16MFBCYkRlTV80SE5pSFhzN1B6elNDRE4yM3dyTVBBbzFaMFY2S3BLRzlSS3hTMTNsbmRGQ2VqTWNNLWLSAaABQVVfeXFMTTVrWkkxY3pmNElTclI2ZDlNcTVmUU9pY0w3dFBzNDZkMktFTExNanUxN1NkWlEtNTZvWFZfZzIwUDdRRmpITnJpZHRTRTYycng4aHFCb2UycTlfaTg2akZYc1ZjOUdXeVp6bFN0N3lRRHA0VkRGdWhCMk1Fc1ZjcUExYUVKdWc0R1lGTVBPejVzYkE2dDRGdUVYTWpDaWxHOA?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">
+                    IHSG Berpeluang Rebound Rabu (9/12), Cek Rekomendasi Saham DKFT, INDF, UNTR - kontan.co.id
+                </a>
+                <div class="news-meta">
+                    <span class="news-source">Kontan via Google News</span>
+                    <span class="news-dot">•</span>
+                    <span class="news-time">2026-12-09 05:15 WIB</span>
+                </div>
+            </li>
+            
+                </ul>
+            </div>
+        </article>
+        
+        <article class="stock-card" data-code="UNTR" data-name="united tractors tbk." data-sentiment="Netral" data-has-buyback="false" data-has-pp="false" data-has-lapkeu="false">
+            <div class="card-top">
+                <div class="ticker-group">
+                    <span class="ticker-code">UNTR</span>
+                    <span class="company-name" title="United Tractors Tbk.">United Tractors Tbk.</span>
+                </div>
+                <div class="badge-group">
+                    
+                    <span class="sentiment-pill pill-netral">Netral</span>
+                    <span class="count-badge">1 Berita</span>
+                </div>
+            </div>
+            
+            <div class="card-news-section">
+                <div class="section-label">Berita Terkait:</div>
+                <ul class="news-list">
+                    
+            <li class="news-item">
+                <a href="https://news.google.com/rss/articles/CBMiqAFBVV95cUxQQXoxYnBXX2dXalNpZGthcXpod2kzS05aR09fSjV6RnI1REFHbEZxVHR0ZTdBRjFqbjdyVm9tNy05NzZKUndIRWYtc0V2M0lEUU9oNGJ1S3FKSDJkdWxpcmxteGNUNXQ5UzVRSG16MFBCYkRlTV80SE5pSFhzN1B6elNDRE4yM3dyTVBBbzFaMFY2S3BLRzlSS3hTMTNsbmRGQ2VqTWNNLWLSAaABQVVfeXFMTTVrWkkxY3pmNElTclI2ZDlNcTVmUU9pY0w3dFBzNDZkMktFTExNanUxN1NkWlEtNTZvWFZfZzIwUDdRRmpITnJpZHRTRTYycng4aHFCb2UycTlfaTg2akZYc1ZjOUdXeVp6bFN0N3lRRHA0VkRGdWhCMk1Fc1ZjcUExYUVKdWc0R1lGTVBPejVzYkE2dDRGdUVYTWpDaWxHOA?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">
+                    IHSG Berpeluang Rebound Rabu (9/12), Cek Rekomendasi Saham DKFT, INDF, UNTR - kontan.co.id
+                </a>
+                <div class="news-meta">
+                    <span class="news-source">Kontan via Google News</span>
+                    <span class="news-dot">•</span>
+                    <span class="news-time">2026-12-09 05:15 WIB</span>
+                </div>
+            </li>
+            
+                </ul>
+            </div>
+        </article>
+        
+        <article class="stock-card" data-code="NFCX" data-name="nfc indonesia tbk." data-sentiment="Netral" data-has-buyback="false" data-has-pp="false" data-has-lapkeu="false">
+            <div class="card-top">
+                <div class="ticker-group">
+                    <span class="ticker-code">NFCX</span>
+                    <span class="company-name" title="NFC Indonesia Tbk.">NFC Indonesia Tbk.</span>
+                </div>
+                <div class="badge-group">
+                    
+                    <span class="sentiment-pill pill-netral">Netral</span>
+                    <span class="count-badge">1 Berita</span>
+                </div>
+            </div>
+            
+            <div class="card-news-section">
+                <div class="section-label">Berita Terkait:</div>
+                <ul class="news-list">
+                    
+            <li class="news-item">
+                <a href="https://news.google.com/rss/articles/CBMizAFBVV95cUxQOU5tcEVxZUMxODVJYVJoMF9zU2JCUE0zX2ExTGFDTnBRNXhvcllGcjRMeDJraUlYdUx3Snh2RGZHd3M0NmdELVFfaGxyczZKcW9QaFN4N0VRN3UyRFdZSGtITEF5b0hqc3dZQVRjNlNhSjZLcGYwd1VuQ0ZJak9NV3ZzMFRoaktQMHloeWk3YXJ3QUFMNkMtWm1UZTR4dXRsd3BJTFBYdlRmVWgyT1ZMazlBalJsdG1JbDFWV25uWDB3U1k4ZUZpMDJ3WFDSAaoBQVVfeXFMUEwtdGtQb3pQSzQ1M090RUsxd1Vsc0k4LTVVLU1IZHdGQml4TS1Vb3A0aWVjc2pITHd2SnVuVThYRXlpcWFiNjNYNHh3d19uWW83eTBnTjJ5U2hHYklWNm1yUlNheXBWYmV0N2JpVkptT0M5T1FkZDU2T0szS190eXBsSGlSNGdNTDF4SkU0TXNNTjRjWVBrYnctV0lWSGc0RHBxeDNwOVJ3YVE?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">
+                    NFC Indonesia (NFCX) Berpotensi Kehilangan Status Pengendali di Anak Usaha ESB - kontan.co.id
+                </a>
+                <div class="news-meta">
+                    <span class="news-source">Kontan via Google News</span>
+                    <span class="news-dot">•</span>
+                    <span class="news-time">2026-12-09 04:45 WIB</span>
+                </div>
+            </li>
+            
+                </ul>
+            </div>
+        </article>
+        
+        <article class="stock-card" data-code="BINA" data-name="bank ina perdana tbk." data-sentiment="Netral" data-has-buyback="false" data-has-pp="true" data-has-lapkeu="false">
+            <div class="card-top">
+                <div class="ticker-group">
+                    <span class="ticker-code">BINA</span>
+                    <span class="company-name" title="Bank Ina Perdana Tbk.">Bank Ina Perdana Tbk.</span>
+                </div>
+                <div class="badge-group">
+                    <span class="action-pill pill-pp" title="Aksi Korporasi: Private Placement / PMTHMETD">⚡ Private Placement</span>
+                    <span class="sentiment-pill pill-netral">Netral</span>
+                    <span class="count-badge">1 Berita</span>
+                </div>
+            </div>
+            
+            <div class="card-news-section">
+                <div class="section-label">Berita Terkait:</div>
+                <ul class="news-list">
+                    
+            <li class="news-item">
+                <a href="https://news.google.com/rss/articles/CBMivgFBVV95cUxQaFI3QTJtSGRvMGhnNE9XZjBWempQOUZzWnhmZEs1ODhudzdpbGZTY1h2OU1sc3BKd0dkMjN0a25ydDIxODRENzA0Y084eS04dVJDQTlHd0NnNEZuTy01QmstWEplX3ljOWdILTZzcS10NFFFaEJCcno1OFVoSnVZeVg3SVYzckoyTjFxSjVva2lwNWVfX1dDOFQzTmhRbnhEbFctbU96Mm5DZkt2NlZ4N0pmajR3YU5MaXB4WDVB?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">
+                    Bank Ina (BINA) Risiko Gagal Penuhi Free Float Usai Private Placement - Bisnis.com
+                </a>
+                <div class="news-meta">
+                    <span class="news-source">Bisnis.com via Google News</span>
+                    <span class="news-dot">•</span>
+                    <span class="news-time">2026-12-09 01:00 WIB</span>
+                </div>
+            </li>
+            
+                </ul>
+            </div>
+        </article>
+        
+        <article class="stock-card" data-code="SINI" data-name="singaraja putra tbk." data-sentiment="Netral" data-has-buyback="false" data-has-pp="false" data-has-lapkeu="false">
+            <div class="card-top">
+                <div class="ticker-group">
+                    <span class="ticker-code">SINI</span>
+                    <span class="company-name" title="Singaraja Putra Tbk.">Singaraja Putra Tbk.</span>
+                </div>
+                <div class="badge-group">
+                    
+                    <span class="sentiment-pill pill-netral">Netral</span>
+                    <span class="count-badge">1 Berita</span>
+                </div>
+            </div>
+            
+            <div class="card-news-section">
+                <div class="section-label">Berita Terkait:</div>
+                <ul class="news-list">
+                    
+            <li class="news-item">
+                <a href="https://news.google.com/rss/articles/CBMigAFBVV95cUxPVlJmUTh1UTU1eTJEdEVYUEh0Y0MzLWNMLTc4d0xtSWNvNlBST21Ib2szaEVMMXdoYmJjNnlsbzY4M2tBQ28yYU9fYXh0TW5SZGp4b2NPZmoyUjVCeDVDYllvb0dqOV83aHotQm5uNkVHdjdFc1ZOQ204SE54azdMOA?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">
+                    Pengendali Borong 507.400 Saham SINI dalam Tiga Hari - StockWatch.id
+                </a>
+                <div class="news-meta">
+                    <span class="news-source">Stockwatch.id via Google News</span>
+                    <span class="news-dot">•</span>
+                    <span class="news-time">2026-12-08 22:54 WIB</span>
+                </div>
+            </li>
+            
+                </ul>
+            </div>
+        </article>
+        
+        <article class="stock-card" data-code="TRUE" data-name="triniti dinamik tbk." data-sentiment="Netral" data-has-buyback="false" data-has-pp="false" data-has-lapkeu="false">
+            <div class="card-top">
+                <div class="ticker-group">
+                    <span class="ticker-code">TRUE</span>
+                    <span class="company-name" title="Triniti Dinamik Tbk.">Triniti Dinamik Tbk.</span>
+                </div>
+                <div class="badge-group">
+                    
+                    <span class="sentiment-pill pill-netral">Netral</span>
+                    <span class="count-badge">1 Berita</span>
+                </div>
+            </div>
+            
+            <div class="card-news-section">
+                <div class="section-label">Berita Terkait:</div>
+                <ul class="news-list">
+                    
+            <li class="news-item">
+                <a href="https://news.google.com/rss/articles/CBMiigFBVV95cUxPc3ZHbDZqSDhfck9kQ3FNUzc4cVpQTHE5OGZyWGVuc2tiZVNBREktVWhmc0ZzSEluNWlRTE1OS3ZZaG1odmNTZUdvUXdZUm9PNE1CbzI3ZGRWbkp6MEw2bkV0cG9KMkxYcjY1Z0xZbU1LeUtHWUg4ZVdQWTFoRXNuRXRTU25ldnhKWnc?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">
+                    BEI Suspensi Khusus Saham TRUE & Lepas Gembok Saham TRUK - Emitennews.com
+                </a>
+                <div class="news-meta">
+                    <span class="news-source">Laporan Keuangan: Lapkeu via Google News</span>
+                    <span class="news-dot">•</span>
+                    <span class="news-time">2026-12-08 22:37 WIB</span>
+                </div>
+            </li>
+            
+                </ul>
+            </div>
+        </article>
+        
+        <article class="stock-card" data-code="KETR" data-name="ketrosden triasmitra tbk." data-sentiment="Netral" data-has-buyback="false" data-has-pp="false" data-has-lapkeu="true">
+            <div class="card-top">
+                <div class="ticker-group">
+                    <span class="ticker-code">KETR</span>
+                    <span class="company-name" title="Ketrosden Triasmitra Tbk.">Ketrosden Triasmitra Tbk.</span>
+                </div>
+                <div class="badge-group">
+                    <span class="action-pill pill-lapkeu" title="Berita hasil laporan keuangan">📊 Laporan Keuangan</span>
+                    <span class="sentiment-pill pill-netral">Netral</span>
+                    <span class="count-badge">1 Berita</span>
+                </div>
+            </div>
+            
+            <div class="card-news-section">
+                <div class="section-label">Berita Terkait:</div>
+                <ul class="news-list">
+                    
+            <li class="news-item">
+                <a href="https://news.google.com/rss/articles/CBMimwFBVV95cUxPOFZvUXBvSVpweHdDTTF2T2lpZVJoSC1KQUdLRlFfU1NHQnFKYUVRbVg2NU5uYl9IUzRCYlFtaEFYcTF1bGJzVXZJVzVUNG50TGV5b0hTNkNVTHBPTVFNWHFDVUhqYlF1bUJEUWF0U09tTTRhOUtRTUVaN3JfNGhKbWtWeW10bVo2V2FwMFFJdmJaSTNDcFRLTm1sNA?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">
+                    Emiten Kabel Laut KETR Pamer Laba Bersih Q3-2026 Naik 16 Persen - Emitennews.com
+                </a>
+                <div class="news-meta">
+                    <span class="news-source">Emitennews via Google News</span>
+                    <span class="news-dot">•</span>
+                    <span class="news-time">2026-12-08 21:47 WIB</span>
+                </div>
+            </li>
+            
+                </ul>
+            </div>
+        </article>
+        
+        <article class="stock-card" data-code="WIFI" data-name="solusi sinergi digital tbk." data-sentiment="Netral" data-has-buyback="false" data-has-pp="false" data-has-lapkeu="false">
+            <div class="card-top">
+                <div class="ticker-group">
+                    <span class="ticker-code">WIFI</span>
+                    <span class="company-name" title="Solusi Sinergi Digital Tbk.">Solusi Sinergi Digital Tbk.</span>
+                </div>
+                <div class="badge-group">
+                    
+                    <span class="sentiment-pill pill-netral">Netral</span>
+                    <span class="count-badge">1 Berita</span>
+                </div>
+            </div>
+            
+            <div class="card-news-section">
+                <div class="section-label">Berita Terkait:</div>
+                <ul class="news-list">
+                    
+            <li class="news-item">
+                <a href="https://news.google.com/rss/articles/CBMiqwFBVV95cUxNTGtnQkVQa1JHZUhYSGpYSGJJck11b19XSkFXWC1BMnJsSDRqNThVbVF0OGJiWklsdnQ5c3BOSXF2SUFBbjFUNTlEeDRodUZoZ2hHVFFiWktaS3FEUkZJWUh0MHdUcEFXZVVPUjFhWTBMYWxmc2ZFbVVxNFAyU0JReHlYYzJ5NjBMdGdHMHB3OTI0TTJ0cjdtTS1FT09ReFhzSHp6UVBrZmVURU0?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">
+                    Investor WIFI bertambah usai perusahaan Hashim batal jual saham - IDNFinancials
+                </a>
+                <div class="news-meta">
+                    <span class="news-source">IDNFinancials via Google News</span>
+                    <span class="news-dot">•</span>
+                    <span class="news-time">2026-12-08 21:10 WIB</span>
+                </div>
+            </li>
+            
+                </ul>
+            </div>
+        </article>
+        
+        <article class="stock-card" data-code="STTP" data-name="siantar top tbk." data-sentiment="Netral" data-has-buyback="false" data-has-pp="false" data-has-lapkeu="false">
+            <div class="card-top">
+                <div class="ticker-group">
+                    <span class="ticker-code">STTP</span>
+                    <span class="company-name" title="Siantar Top Tbk.">Siantar Top Tbk.</span>
+                </div>
+                <div class="badge-group">
+                    
+                    <span class="sentiment-pill pill-netral">Netral</span>
+                    <span class="count-badge">1 Berita</span>
+                </div>
+            </div>
+            
+            <div class="card-news-section">
+                <div class="section-label">Berita Terkait:</div>
+                <ul class="news-list">
+                    
+            <li class="news-item">
+                <a href="https://news.google.com/rss/articles/CBMivAFBVV95cUxOWWxRRUZoX2MwUlkyZjU0VVR1OWRwb2N5bUkxN1RTay00OHNVS0pNcVJQNXV1bWZIVlFQaTc4SVEycjBpZnhrdkRGU01nMzM2LVFvMEdfZHBDZTI0eWYwN2o0RVpqWEM2NFdJdFIxT3JYOEFnRG83eGE3MERlNzZtMjM0Tnlwa3NEMTVyc2RLU3hnenpaS2ZTdHhyaGR0WVlMMEx2dGtEVWp2NjBFQmphMUhBME9YaEpXS2UzMQ?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">
+                    Andalkan Ekspor, Siantar Top (STTP) Raup Rp4,3 Triliun Kuartal III/2026 - Bisnis.com - Surabaya
+                </a>
+                <div class="news-meta">
+                    <span class="news-source">Bisnis.com via Google News</span>
+                    <span class="news-dot">•</span>
+                    <span class="news-time">2026-12-08 20:30 WIB</span>
+                </div>
+            </li>
+            
+                </ul>
+            </div>
+        </article>
+        
+        <article class="stock-card" data-code="INET" data-name="sinergi inti andalan prima tbk" data-sentiment="Netral" data-has-buyback="false" data-has-pp="false" data-has-lapkeu="false">
+            <div class="card-top">
+                <div class="ticker-group">
+                    <span class="ticker-code">INET</span>
+                    <span class="company-name" title="Sinergi Inti Andalan Prima Tbk">Sinergi Inti Andalan Prima Tbk</span>
+                </div>
+                <div class="badge-group">
+                    
+                    <span class="sentiment-pill pill-netral">Netral</span>
+                    <span class="count-badge">1 Berita</span>
+                </div>
+            </div>
+            
+            <div class="card-news-section">
+                <div class="section-label">Berita Terkait:</div>
+                <ul class="news-list">
+                    
+            <li class="news-item">
+                <a href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxQWkM1dmJUUkpRRmdwbG5FTkozSzVuTzNkakl6R29qM1hrc2lvbVc0c2tLcXJrV3g5VldOWktDX1NHX1FnY0FZTVhnQ1d0TDluNnhoMGRZRWhBWWNzYjRNRjRrVlF1b0UxMk5qcGJkWWhQei0zVUZJMEVZMHdidncyY281eEgyV2Uz?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">
+                    Laba dan Pendapatan Meledak, Saham INET Kian Seksi - Emitennews.com
+                </a>
+                <div class="news-meta">
+                    <span class="news-source">Laporan Keuangan: Laba Bersih via Google News</span>
+                    <span class="news-dot">•</span>
+                    <span class="news-time">2026-12-08 20:17 WIB</span>
+                </div>
+            </li>
+            
+                </ul>
+            </div>
+        </article>
+        
+        <article class="stock-card" data-code="ALMI" data-name="alumindo light metal industry" data-sentiment="Netral" data-has-buyback="false" data-has-pp="false" data-has-lapkeu="false">
+            <div class="card-top">
+                <div class="ticker-group">
+                    <span class="ticker-code">ALMI</span>
+                    <span class="company-name" title="Alumindo Light Metal Industry">Alumindo Light Metal Industry</span>
+                </div>
+                <div class="badge-group">
+                    
+                    <span class="sentiment-pill pill-netral">Netral</span>
+                    <span class="count-badge">1 Berita</span>
+                </div>
+            </div>
+            
+            <div class="card-news-section">
+                <div class="section-label">Berita Terkait:</div>
+                <ul class="news-list">
+                    
+            <li class="news-item">
+                <a href="https://news.google.com/rss/articles/CBMilwFBVV95cUxPM2FKbmMxYUppZUN0RUNhcTR2Z0tTLWVEMUpjY1pmWnhTaVBYU1o2cU41V25SZmljOHRWcnBHbVlYU0lkTTQ3S0kwekxobHNhRmdZN2tJV1owa0NpX2k0a1JzUnc5TDhKRHZqVWRtNUpRMmZZUWp0MlY1YURWNFlsNm9qNDRycHNVS1BfWTU5NU1nQ19wQV9v?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">
+                    Jawab BEI, ALMI Akui Tak Berproduksi Sejak Oktober 2024, Ini Kendalanya - StockWatch.id
+                </a>
+                <div class="news-meta">
+                    <span class="news-source">Stockwatch.id via Google News</span>
+                    <span class="news-dot">•</span>
+                    <span class="news-time">2026-12-08 18:26 WIB</span>
+                </div>
+            </li>
+            
+                </ul>
+            </div>
+        </article>
+        
+        <article class="stock-card" data-code="PTBA" data-name="bukit asam tbk." data-sentiment="Netral" data-has-buyback="false" data-has-pp="false" data-has-lapkeu="false">
+            <div class="card-top">
+                <div class="ticker-group">
+                    <span class="ticker-code">PTBA</span>
+                    <span class="company-name" title="Bukit Asam Tbk.">Bukit Asam Tbk.</span>
+                </div>
+                <div class="badge-group">
+                    
+                    <span class="sentiment-pill pill-netral">Netral</span>
+                    <span class="count-badge">1 Berita</span>
+                </div>
+            </div>
+            
+            <div class="card-news-section">
+                <div class="section-label">Berita Terkait:</div>
+                <ul class="news-list">
+                    
+            <li class="news-item">
+                <a href="https://news.google.com/rss/articles/CBMioAFBVV95cUxPM25oeFJ5eWhnSmNaajVXVERLT1RYUzMzSFBESGx5TUg1bHhxNklET2ZMRjQ5aUdqWWtkQTRMMlM1ZUNhQTZ0RHl2TVFnSDU3am56NkVRaGE5SUVwMGRpX3RjWmx1UzgxMmtGbUVtNFNRTThvSXA0VzZVM0hyaHB4TEFaRW9pNE1XNjlBQXp2ejJwZXZLOENkdmtwZDBmNU810gGYAUFVX3lxTE04MWp2XzlDUFlUWlpOUTd2a0lMaWowVm1Fa1d0TWdPcFZPdkJSY01kVnBuWGVkSDlqUnZ2M05HZ2xYbldtclItT1NRV1dGZzlaakliTy1PemtpRnRsNlkwaFhydHlwOTh5Qm1SSHRYd1lzODBjYk5fQ3lpUGxzY19oRlFBRDd4RzlZVWNuTVNrNUE0N0RENmJV?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">
+                    DEWA Raih Kontrak Rp 4,19 Triliun dari PTBA, Ini Prospek Sahamnya - kontan.co.id
+                </a>
+                <div class="news-meta">
+                    <span class="news-source">Kontan via Google News</span>
+                    <span class="news-dot">•</span>
+                    <span class="news-time">2026-12-08 18:21 WIB</span>
+                </div>
+            </li>
+            
+                </ul>
+            </div>
+        </article>
+        
+        <article class="stock-card" data-code="CYBR" data-name="itsec asia tbk." data-sentiment="Netral" data-has-buyback="false" data-has-pp="false" data-has-lapkeu="false">
+            <div class="card-top">
+                <div class="ticker-group">
+                    <span class="ticker-code">CYBR</span>
+                    <span class="company-name" title="ITSEC Asia Tbk.">ITSEC Asia Tbk.</span>
+                </div>
+                <div class="badge-group">
+                    
+                    <span class="sentiment-pill pill-netral">Netral</span>
+                    <span class="count-badge">1 Berita</span>
+                </div>
+            </div>
+            
+            <div class="card-news-section">
+                <div class="section-label">Berita Terkait:</div>
+                <ul class="news-list">
+                    
+            <li class="news-item">
+                <a href="https://news.google.com/rss/articles/CBMipwFBVV95cUxQaWhhSDNpLTBvMWdyRlRadGlsYXpIcHd3WWx4d08zT2ZQc0xSTVZqajJ1THBfRm84VWVaLUk0cTI5a1VURVBsSmpBdTNUdEdGMmQ5UHdDYnFjOERPWHRvV3E2aUlDZERWRVJuLTdHajViM3VxcS1CeDJZNl8zRGdDSnNLR1NIRG00YzlFenFNX21PS3BEUDFJU0FaODIwLWtiZGlIWkEybw?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">
+                    MB Investment Kembali Akumulasi Saham CYBR, Kepemilikan Tembus 26,167% - Pasardana
+                </a>
+                <div class="news-meta">
+                    <span class="news-source">Pasardana.id via Google News</span>
+                    <span class="news-dot">•</span>
+                    <span class="news-time">2026-12-08 17:54 WIB</span>
+                </div>
+            </li>
+            
+                </ul>
+            </div>
+        </article>
+        
+        <article class="stock-card" data-code="MBMA" data-name="merdeka battery materials tbk." data-sentiment="Netral" data-has-buyback="false" data-has-pp="false" data-has-lapkeu="false">
+            <div class="card-top">
+                <div class="ticker-group">
+                    <span class="ticker-code">MBMA</span>
+                    <span class="company-name" title="Merdeka Battery Materials Tbk.">Merdeka Battery Materials Tbk.</span>
+                </div>
+                <div class="badge-group">
+                    
+                    <span class="sentiment-pill pill-netral">Netral</span>
+                    <span class="count-badge">1 Berita</span>
+                </div>
+            </div>
+            
+            <div class="card-news-section">
+                <div class="section-label">Berita Terkait:</div>
+                <ul class="news-list">
+                    
+            <li class="news-item">
+                <a href="https://news.google.com/rss/articles/CBMimwFBVV95cUxOdmZ0S1VDdXhRU2lQY3ZfVXMxSDN1cEhRM09nTDh3cWVOM0E3a2hrUWRBamQ4LUkwVUkyVUNNRmdPV1NNMnBKWW0zbjJ3bGU2QVFxLTctWkxsb3lNM3FoNEpkbF9OZF85VGhYaUdyeW5WNUdTdzVTbTRIU1Ffa0FIY0Q2dWEzdFZmMjdENVlmNDZsT3pLbjFfSkE3RdIBkwFBVV95cUxOUS03bG43T09Uc24ydl9KbFVHdXFSNC0zSzBkWnY1UTA1UVMyVmk2NERhUDFlSThPUU9BZkZHSTNtYW4taE1zNG4zMm9mekNXUU5va2p4SEo1akYyUUxUNXBDay1wQTRJMHlBUkJIWXVYSEE3T3lwV2hlTmRCWVpJQmI2d3RfM0N2UWJQa2ZjWDNzbmc?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">
+                    Saham MBMA Turun 1,98% Usai RUPSLB, Simak Analisis Teknikalnya - kontan.co.id
+                </a>
+                <div class="news-meta">
+                    <span class="news-source">Kontan via Google News</span>
+                    <span class="news-dot">•</span>
+                    <span class="news-time">2026-12-08 17:45 WIB</span>
+                </div>
+            </li>
+            
+                </ul>
+            </div>
+        </article>
+        
+        <article class="stock-card" data-code="NSSS" data-name="nusantara sawit sejahtera tbk." data-sentiment="Netral" data-has-buyback="false" data-has-pp="false" data-has-lapkeu="false">
+            <div class="card-top">
+                <div class="ticker-group">
+                    <span class="ticker-code">NSSS</span>
+                    <span class="company-name" title="Nusantara Sawit Sejahtera Tbk.">Nusantara Sawit Sejahtera Tbk.</span>
+                </div>
+                <div class="badge-group">
+                    
+                    <span class="sentiment-pill pill-netral">Netral</span>
+                    <span class="count-badge">1 Berita</span>
+                </div>
+            </div>
+            
+            <div class="card-news-section">
+                <div class="section-label">Berita Terkait:</div>
+                <ul class="news-list">
+                    
+            <li class="news-item">
+                <a href="https://news.google.com/rss/articles/CBMitwFBVV95cUxORXV6ZzNpVDQ1YmJreXR1VFFJakMzUkl5bHZCeEFKVFRyelpsNk1uQlh4TE44bWxvdmpwTGlsdFg3SHNGQkE1R0taQ2FjRDU3ZEtQdGV0YjQ3dVVSOHhMUGVHSWwyLWI0TTJ3b2tORmdQZ3pITF9NU3l3VFUxSDFMY3VPWk5pVVVscUZnMzYxM2ZONTlEN3VETUNLV29xUWppNUJIUnNXX0V4ZFVPdVJ6RnVKd2VOQ0k?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">
+                    Samuel Sekuritas Kembali Bermanuver di NSSS, Jual-Beli Saham Jumbo dalam Dua Hari - Pasardana
+                </a>
+                <div class="news-meta">
+                    <span class="news-source">Pasardana.id via Google News</span>
+                    <span class="news-dot">•</span>
+                    <span class="news-time">2026-12-08 17:24 WIB</span>
+                </div>
+            </li>
+            
+                </ul>
+            </div>
+        </article>
+        
+        <article class="stock-card" data-code="RELF" data-name="graha mitra asia tbk." data-sentiment="Netral" data-has-buyback="false" data-has-pp="false" data-has-lapkeu="false">
+            <div class="card-top">
+                <div class="ticker-group">
+                    <span class="ticker-code">RELF</span>
+                    <span class="company-name" title="Graha Mitra Asia Tbk.">Graha Mitra Asia Tbk.</span>
+                </div>
+                <div class="badge-group">
+                    
+                    <span class="sentiment-pill pill-netral">Netral</span>
+                    <span class="count-badge">1 Berita</span>
+                </div>
+            </div>
+            
+            <div class="card-news-section">
+                <div class="section-label">Berita Terkait:</div>
+                <ul class="news-list">
+                    
+            <li class="news-item">
+                <a href="https://news.google.com/rss/articles/CBMixAFBVV95cUxOYWxqNXdWRGF4VUQxYjh6cUIxd3dydlZhX1h1UU5Sak44SzJiaXQtVkpNbEc2N0VNSFZzRGhreklpZnhvYzdlT3FZclhPUlBYSDhadkxyc3JSVmFOTGJRdXdWR3ZTN21UamwxRTlDamxLcXNzT0QydTlVT3Q4MEFna1J3dTlHU1FNMWxnX1F0Zm5MX1hRYzJlT0xFb3d3cUxqSG0yX3lTbi1SZS1PMzgxV2NIZVlmYkRTYUlpUHhObTVfMEF2?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">
+                    Borong 62,79 Juta Saham RELF dalam Dua Hari, Komisaris Utama Perbesar Kepemilikan Jadi 4,44% - Pasardana
+                </a>
+                <div class="news-meta">
+                    <span class="news-source">Pasardana.id via Google News</span>
+                    <span class="news-dot">•</span>
+                    <span class="news-time">2026-12-08 17:15 WIB</span>
+                </div>
+            </li>
+            
+                </ul>
+            </div>
+        </article>
+        
+        <article class="stock-card" data-code="MYOR" data-name="mayora indah tbk." data-sentiment="Netral" data-has-buyback="false" data-has-pp="false" data-has-lapkeu="false">
+            <div class="card-top">
+                <div class="ticker-group">
+                    <span class="ticker-code">MYOR</span>
+                    <span class="company-name" title="Mayora Indah Tbk.">Mayora Indah Tbk.</span>
+                </div>
+                <div class="badge-group">
+                    
+                    <span class="sentiment-pill pill-netral">Netral</span>
+                    <span class="count-badge">1 Berita</span>
+                </div>
+            </div>
+            
+            <div class="card-news-section">
+                <div class="section-label">Berita Terkait:</div>
+                <ul class="news-list">
+                    
+            <li class="news-item">
+                <a href="https://news.google.com/rss/articles/CBMiywFBVV95cUxOckJ1MHB3dXFmeWE1czVuZmJQZkRvamtqeUVQcWJVNlMxem9jMzJuVlJjY1dMYWdKeW9Za2N2MFRIc0puck1VaGVCQ0xSd2h3ajBnQVV1UFBOaThIbGdVbUlKT2trOUFzQ1QtWmNxb1ZVb1owYmJqMVhqTzlHWER3ZkVCMkNrMXprUVYxVkpxRmtPRjJVMjlibHJqX3VHaUtkb1EyVWRlTU80cVd0VG8xRjF6Zk4zWmJiSEU4YlJQakMtSXlrcnFHcnFaVdIB0AFBVV95cUxNSVNUTTYwbWNfOEdCNm9wNlVmYjgxTjZSM0FUOXFlYUhqeUJaeFNLNF84a1pqNEVwRVk1Skw2Ti1WUGU0NHBZLXozUUdrZG9NeE5ORkN5dFVGdWk4MlBUYVVCMHpRaXIyVmRJWjZuS0g2aGJjZFlsemNTTVJreGtaZWk1N3FTRHZITTcyYlNVVzA1WVR0NmVmVVNoX1BjQXdaOVRLeGJSc1JsNjYyalZJWDZwbzE4Mi05MlpNNG9SWVR0NXR0OUd0WGJxZEZJNURM?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">
+                    IHSG Ditutup Melemah, Saham HMSP dan MYOR Justru Naik saat Transaksi Bursa Lesu - Katadata.co.id
+                </a>
+                <div class="news-meta">
+                    <span class="news-source">Katadata via Google News</span>
+                    <span class="news-dot">•</span>
+                    <span class="news-time">2026-12-08 16:59 WIB</span>
+                </div>
+            </li>
+            
+                </ul>
+            </div>
+        </article>
+        
+        <article class="stock-card" data-code="HMSP" data-name="h.m. sampoerna tbk." data-sentiment="Netral" data-has-buyback="false" data-has-pp="false" data-has-lapkeu="false">
+            <div class="card-top">
+                <div class="ticker-group">
+                    <span class="ticker-code">HMSP</span>
+                    <span class="company-name" title="H.M. Sampoerna Tbk.">H.M. Sampoerna Tbk.</span>
+                </div>
+                <div class="badge-group">
+                    
+                    <span class="sentiment-pill pill-netral">Netral</span>
+                    <span class="count-badge">1 Berita</span>
+                </div>
+            </div>
+            
+            <div class="card-news-section">
+                <div class="section-label">Berita Terkait:</div>
+                <ul class="news-list">
+                    
+            <li class="news-item">
+                <a href="https://news.google.com/rss/articles/CBMiywFBVV95cUxOckJ1MHB3dXFmeWE1czVuZmJQZkRvamtqeUVQcWJVNlMxem9jMzJuVlJjY1dMYWdKeW9Za2N2MFRIc0puck1VaGVCQ0xSd2h3ajBnQVV1UFBOaThIbGdVbUlKT2trOUFzQ1QtWmNxb1ZVb1owYmJqMVhqTzlHWER3ZkVCMkNrMXprUVYxVkpxRmtPRjJVMjlibHJqX3VHaUtkb1EyVWRlTU80cVd0VG8xRjF6Zk4zWmJiSEU4YlJQakMtSXlrcnFHcnFaVdIB0AFBVV95cUxNSVNUTTYwbWNfOEdCNm9wNlVmYjgxTjZSM0FUOXFlYUhqeUJaeFNLNF84a1pqNEVwRVk1Skw2Ti1WUGU0NHBZLXozUUdrZG9NeE5ORkN5dFVGdWk4MlBUYVVCMHpRaXIyVmRJWjZuS0g2aGJjZFlsemNTTVJreGtaZWk1N3FTRHZITTcyYlNVVzA1WVR0NmVmVVNoX1BjQXdaOVRLeGJSc1JsNjYyalZJWDZwbzE4Mi05MlpNNG9SWVR0NXR0OUd0WGJxZEZJNURM?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">
+                    IHSG Ditutup Melemah, Saham HMSP dan MYOR Justru Naik saat Transaksi Bursa Lesu - Katadata.co.id
+                </a>
+                <div class="news-meta">
+                    <span class="news-source">Katadata via Google News</span>
+                    <span class="news-dot">•</span>
+                    <span class="news-time">2026-12-08 16:59 WIB</span>
+                </div>
+            </li>
+            
+                </ul>
+            </div>
+        </article>
+        
+        <article class="stock-card" data-code="WIKA" data-name="wijaya karya (persero) tbk." data-sentiment="Netral" data-has-buyback="false" data-has-pp="false" data-has-lapkeu="false">
+            <div class="card-top">
+                <div class="ticker-group">
+                    <span class="ticker-code">WIKA</span>
+                    <span class="company-name" title="Wijaya Karya (Persero) Tbk.">Wijaya Karya (Persero) Tbk.</span>
+                </div>
+                <div class="badge-group">
+                    
+                    <span class="sentiment-pill pill-netral">Netral</span>
+                    <span class="count-badge">1 Berita</span>
+                </div>
+            </div>
+            
+            <div class="card-news-section">
+                <div class="section-label">Berita Terkait:</div>
+                <ul class="news-list">
+                    
+            <li class="news-item">
+                <a href="https://news.google.com/rss/articles/CBMiekFVX3lxTE53MjR1dTUtZ0M2dGVmQ0NUTHFFUzE4OVk1OXhNNHhDZlNQT2pzUkJKU0JQRzRMeFg5OUluemphZ3QxNHgyRW81a2VBTXgtOGtnUDM1OWF0OHRrUHJiN2JQZUM4bkF4N2NtU1pUcTAtX3JvUjVBT1hoWUFB?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">
+                    Saham WIKA Masih Disuspensi BEI, Ini Penyebabnya - StockWatch.id
+                </a>
+                <div class="news-meta">
+                    <span class="news-source">Stockwatch.id via Google News</span>
+                    <span class="news-dot">•</span>
+                    <span class="news-time">2026-12-08 16:50 WIB</span>
+                </div>
+            </li>
+            
+                </ul>
+            </div>
+        </article>
+        
+        <article class="stock-card" data-code="KBLV" data-name="first media tbk." data-sentiment="Netral" data-has-buyback="false" data-has-pp="false" data-has-lapkeu="false">
+            <div class="card-top">
+                <div class="ticker-group">
+                    <span class="ticker-code">KBLV</span>
+                    <span class="company-name" title="First Media Tbk.">First Media Tbk.</span>
+                </div>
+                <div class="badge-group">
+                    
+                    <span class="sentiment-pill pill-netral">Netral</span>
+                    <span class="count-badge">1 Berita</span>
+                </div>
+            </div>
+            
+            <div class="card-news-section">
+                <div class="section-label">Berita Terkait:</div>
+                <ul class="news-list">
+                    
+            <li class="news-item">
+                <a href="https://news.google.com/rss/articles/CBMijAFBVV95cUxQNmI2YnlzLWY2VFpib2w0T2hkNWRBTWZSMWlrZThqNHVfVjNHd044SmVCbnY3WjJwN3kwTUt2Q1RmX3dVdndVTWNRMWoycThEc296SXNtZUFITElKcUNDc0lxYXg1MXdScml1d043WDBSSG1BZnd0dG8tSDluYTVGYnZGZkhXbEJpSFpoSw?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">
+                    Saham KBLV Bergejolak, Manajemen First Media Buka Suara ke BEI - StockWatch.id
+                </a>
+                <div class="news-meta">
+                    <span class="news-source">Stockwatch.id via Google News</span>
+                    <span class="news-dot">•</span>
+                    <span class="news-time">2026-12-08 16:36 WIB</span>
+                </div>
+            </li>
+            
+                </ul>
+            </div>
+        </article>
+        
+        <article class="stock-card" data-code="TLKM" data-name="telkom indonesia (persero) tbk" data-sentiment="Netral" data-has-buyback="false" data-has-pp="false" data-has-lapkeu="false">
+            <div class="card-top">
+                <div class="ticker-group">
+                    <span class="ticker-code">TLKM</span>
+                    <span class="company-name" title="Telkom Indonesia (Persero) Tbk">Telkom Indonesia (Persero) Tbk</span>
+                </div>
+                <div class="badge-group">
+                    
+                    <span class="sentiment-pill pill-netral">Netral</span>
+                    <span class="count-badge">1 Berita</span>
+                </div>
+            </div>
+            
+            <div class="card-news-section">
+                <div class="section-label">Berita Terkait:</div>
+                <ul class="news-list">
+                    
+            <li class="news-item">
+                <a href="https://news.google.com/rss/articles/CBMirgFBVV95cUxOMDVsSUhVVjYxR2VVeGlyblo0UkIyVExIMTRKVy1STzU5dWRDcG1xN3M3N0FXYk5PZVZpZTdXaUU3eWFkZ1M1ZHhnZ2NvS21iQ0pUUEZ5N1p6S2VpY3NPU09Ob0hhclA2X3pFVzI0bnRVQUdTQ3ZrQ3gyMEp5ZkE4enhyaGcxbEw0SzdPWG5SYnFILUl5dWJhOHFCR21FQlNTZjZIZFhxVkw0Z19IRkE?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">
+                    Indeks Bisnis-27 Ditutup Menguat Ditopang Laju ADRO & TLKM Cs - Bisnis.com - Market
+                </a>
+                <div class="news-meta">
+                    <span class="news-source">Bisnis.com via Google News</span>
+                    <span class="news-dot">•</span>
+                    <span class="news-time">2026-12-08 16:24 WIB</span>
+                </div>
+            </li>
+            
+                </ul>
+            </div>
+        </article>
+        
+        <article class="stock-card" data-code="BREN" data-name="barito renewables energy tbk." data-sentiment="Netral" data-has-buyback="false" data-has-pp="false" data-has-lapkeu="false">
+            <div class="card-top">
+                <div class="ticker-group">
+                    <span class="ticker-code">BREN</span>
+                    <span class="company-name" title="Barito Renewables Energy Tbk.">Barito Renewables Energy Tbk.</span>
+                </div>
+                <div class="badge-group">
+                    
+                    <span class="sentiment-pill pill-netral">Netral</span>
+                    <span class="count-badge">1 Berita</span>
+                </div>
+            </div>
+            
+            <div class="card-news-section">
+                <div class="section-label">Berita Terkait:</div>
+                <ul class="news-list">
+                    
+            <li class="news-item">
+                <a href="https://news.google.com/rss/articles/CBMitgFBVV95cUxQc1VxdkRxWllpSGNrVWNhb2wzUXgwMDAwYV9rZnQ2YzVrbTVuSnFsako2NlZSZ1ZBTFJ3eWctM1AwRTh0YS1lMlMtelBLY2VyNlY5Z2NCcmY2LXhfSGgwYXk0YUJWSWtTUVBOcVdOWFhFSksySkZndktaeTZ6TUpOYTUwcDlpdUQ5QzVxZE10NGZVbXk4Q21mM1Nnci1lSURFN0ZFX3BqTWFsOFVFSEgxakliS0J1dw?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">
+                    IHSG Ditutup Melemah 0,1% ke 5.352, Saham BREN hingga BBRI Terkoreksi - Bisnis.com - Market
+                </a>
+                <div class="news-meta">
+                    <span class="news-source">Bisnis.com via Google News</span>
+                    <span class="news-dot">•</span>
+                    <span class="news-time">2026-12-08 16:21 WIB</span>
+                </div>
+            </li>
+            
+                </ul>
+            </div>
+        </article>
+        
+        <article class="stock-card" data-code="TNCA" data-name="trimuda nuansa citra tbk." data-sentiment="Netral" data-has-buyback="false" data-has-pp="false" data-has-lapkeu="false">
+            <div class="card-top">
+                <div class="ticker-group">
+                    <span class="ticker-code">TNCA</span>
+                    <span class="company-name" title="Trimuda Nuansa Citra Tbk.">Trimuda Nuansa Citra Tbk.</span>
+                </div>
+                <div class="badge-group">
+                    
+                    <span class="sentiment-pill pill-netral">Netral</span>
+                    <span class="count-badge">1 Berita</span>
+                </div>
+            </div>
+            
+            <div class="card-news-section">
+                <div class="section-label">Berita Terkait:</div>
+                <ul class="news-list">
+                    
+            <li class="news-item">
+                <a href="https://news.google.com/rss/articles/CBMikAFBVV95cUxNSXVXaWVUaFJmVnAtQVBuazRWTmt3eVJ3LU01Vjl5RjlRYjRHYTZsejBOa2pGbVc2eWloLXhJSFJadnh3V0xxcHpfM0h3RTJmVHhKaFh6UHV2UndZcjMzR1RsbnhpM296UzVjbXFrbWJKMDNuNVg2Q21CNDFZc2liclhLSzJlanR1eUc5ZThJWXQ?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">
+                    Holyhead East Divestasi Seluruh Saham TNCA, Nilainya Rp5,33 Miliar - StockWatch.id
+                </a>
+                <div class="news-meta">
+                    <span class="news-source">Stockwatch.id via Google News</span>
+                    <span class="news-dot">•</span>
+                    <span class="news-time">2026-12-08 15:50 WIB</span>
+                </div>
+            </li>
+            
+                </ul>
+            </div>
+        </article>
+        
+        <article class="stock-card" data-code="DOID" data-name="delta dunia makmur tbk." data-sentiment="Netral" data-has-buyback="false" data-has-pp="false" data-has-lapkeu="false">
+            <div class="card-top">
+                <div class="ticker-group">
+                    <span class="ticker-code">DOID</span>
+                    <span class="company-name" title="Delta Dunia Makmur Tbk.">Delta Dunia Makmur Tbk.</span>
+                </div>
+                <div class="badge-group">
+                    
+                    <span class="sentiment-pill pill-netral">Netral</span>
+                    <span class="count-badge">1 Berita</span>
+                </div>
+            </div>
+            
+            <div class="card-news-section">
+                <div class="section-label">Berita Terkait:</div>
+                <ul class="news-list">
+                    
+            <li class="news-item">
+                <a href="https://news.google.com/rss/articles/CBMitAFBVV95cUxNXzFrYW5lZW13WC10SDdRNWVPalA5YXRoUEpHUmthT3VFWkJMN3RibVhaSWNjb3hjb3BNREtPX1dsZkpkNTJwRXV0azJLUElyaEJ4VDVKYjdCUWFJQUtMZ09RMDRxWE1qUDdJdTh1N0lTS0JPbzZDX1BLU1FxeUJmM0lDUlFuTWN6cnpvYzIzTXlUdTYwSU81ZDBrTU5jYzJfRHFVNl9xbldqN0JIUXFHd2toNFk?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">
+                    Anak Usaha DOID, BUMA Pulihkan Produksi Tambang Batu Bara Bayan - Bisnis.com - Market
+                </a>
+                <div class="news-meta">
+                    <span class="news-source">Bisnis.com via Google News</span>
+                    <span class="news-dot">•</span>
+                    <span class="news-time">2026-12-08 15:42 WIB</span>
+                </div>
+            </li>
+            
+                </ul>
+            </div>
+        </article>
+        
+        <article class="stock-card" data-code="PIPA" data-name="multi makmur lemindo tbk." data-sentiment="Netral" data-has-buyback="false" data-has-pp="false" data-has-lapkeu="false">
+            <div class="card-top">
+                <div class="ticker-group">
+                    <span class="ticker-code">PIPA</span>
+                    <span class="company-name" title="Multi Makmur Lemindo Tbk.">Multi Makmur Lemindo Tbk.</span>
+                </div>
+                <div class="badge-group">
+                    
+                    <span class="sentiment-pill pill-netral">Netral</span>
+                    <span class="count-badge">1 Berita</span>
+                </div>
+            </div>
+            
+            <div class="card-news-section">
+                <div class="section-label">Berita Terkait:</div>
+                <ul class="news-list">
+                    
+            <li class="news-item">
+                <a href="https://news.google.com/rss/articles/CBMikgFBVV95cUxNTUhNR09XZWl0Q0NFMVAwWkdOclR3NjJUQWRnbjJySHNja2FBRWFqVXJuTDZUbWs5ZHJXNmN5LU1paEJNNG05dE03TUJlSjV5MHpFWjZfSGZ2LXd4eV8tX1dzQXpoQjFSdG9iT1R1TGJNQ3dLcXY0YnJSY0JDZU5jYzcxV0docGhrWUt5cVQ4cHhNQQ?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">
+                    BEI Minta Penjelasan Lonjakan Saham PIPA, Ini Jawasan Oxala Energy - StockWatch.id
+                </a>
+                <div class="news-meta">
+                    <span class="news-source">Stockwatch.id via Google News</span>
+                    <span class="news-dot">•</span>
+                    <span class="news-time">2026-12-08 14:52 WIB</span>
+                </div>
+            </li>
+            
+                </ul>
+            </div>
+        </article>
+        
+        <article class="stock-card" data-code="KPIG" data-name="mnc land tbk." data-sentiment="Netral" data-has-buyback="false" data-has-pp="false" data-has-lapkeu="false">
+            <div class="card-top">
+                <div class="ticker-group">
+                    <span class="ticker-code">KPIG</span>
+                    <span class="company-name" title="MNC Land Tbk.">MNC Land Tbk.</span>
+                </div>
+                <div class="badge-group">
+                    
+                    <span class="sentiment-pill pill-netral">Netral</span>
+                    <span class="count-badge">1 Berita</span>
+                </div>
+            </div>
+            
+            <div class="card-news-section">
+                <div class="section-label">Berita Terkait:</div>
+                <ul class="news-list">
+                    
+            <li class="news-item">
+                <a href="https://news.google.com/rss/articles/CBMivAFBVV95cUxOX1Y5UkJEWG5HVEpfdVBfbnV0cmw0X05ad0xyTnhLVnh2NkVQNXJNOGduVjZ0UE02NjgzcEg0MXVILTVzWDVtSV9aeGpQNXVSbGdUdVI3VjQ2WUhMUUl3LXhaMW5lT3o5NkVsNUx6TjNOUnJ4QURQaXA2RW9xRHlWZkktbW9oU25SUFVBLW5KZTVnU1VpeFBNNGhvemNnRTZlbS1hYURZTjdQYzgzaTlxeFg2cWF0WnVfbjFLUA?oc=5" target="_blank" rel="noopener noreferrer" class="news-link">
+                    Usai disanksi BEI, KPIG akui Hary Tanoe sebagai penerima manfaat akhir - IDNFinancials
+                </a>
+                <div class="news-meta">
+                    <span class="news-source">IDNFinancials via Google News</span>
+                    <span class="news-dot">•</span>
+                    <span class="news-time">2026-12-08 14:16 WIB</span>
+                </div>
+            </li>
+            
+                </ul>
+            </div>
+        </article>
+        
+                </section>
+            </div>
+
+            <!-- Kolom Kanan / Bawah: Sidebar -->
+            <aside class="sidebar">
+                <!-- Widget Top 5 Saham -->
+                <div class="side-widget">
+                    <h2 class="widget-title">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+                        Paling Ramai Diberitakan
+                    </h2>
+                    <div class="top-ranks" id="topRanks">
+                        
+        <div class="rank-item">
+            <div class="rank-info">
+                <span class="rank-ticker">ADRO</span>
+                <span class="rank-count">5 berita</span>
+            </div>
+            <div class="progress-track">
+                <div class="progress-bar" style="width: 100%"></div>
+            </div>
+        </div>
+        
+        <div class="rank-item">
+            <div class="rank-info">
+                <span class="rank-ticker">GMFI</span>
+                <span class="rank-count">4 berita</span>
+            </div>
+            <div class="progress-track">
+                <div class="progress-bar" style="width: 80%"></div>
+            </div>
+        </div>
+        
+        <div class="rank-item">
+            <div class="rank-info">
+                <span class="rank-ticker">BMRI</span>
+                <span class="rank-count">3 berita</span>
+            </div>
+            <div class="progress-track">
+                <div class="progress-bar" style="width: 60%"></div>
+            </div>
+        </div>
+        
+        <div class="rank-item">
+            <div class="rank-info">
+                <span class="rank-ticker">TAPG</span>
+                <span class="rank-count">3 berita</span>
+            </div>
+            <div class="progress-track">
+                <div class="progress-bar" style="width: 60%"></div>
+            </div>
+        </div>
+        
+        <div class="rank-item">
+            <div class="rank-info">
+                <span class="rank-ticker">BBRI</span>
+                <span class="rank-count">3 berita</span>
+            </div>
+            <div class="progress-track">
+                <div class="progress-bar" style="width: 60%"></div>
+            </div>
+        </div>
+        
+                    </div>
+                </div>
+
+                <!-- Widget Rekap Sentimen (tidak dipakai di Berita Lama karena tanpa AI) -->
+                <div class="side-widget">
+                    <h2 class="widget-title">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+                        Rekap Sentimen Saham
+                    </h2>
+                    <div class="sentiment-recap-grid">
+                        <div class="recap-box box-pos">
+                            <span class="recap-num">0</span>
+                            <span class="recap-label">Positif</span>
+                        </div>
+                        <div class="recap-box box-net">
+                            <span class="recap-num">42</span>
+                            <span class="recap-label">Netral</span>
+                        </div>
+                        <div class="recap-box box-neg">
+                            <span class="recap-num">0</span>
+                            <span class="recap-label">Negatif</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Widget Riwayat Arsip -->
+                <div class="side-widget">
+                    <h2 class="widget-title">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg>
+                        Arsip Sesi Sebelumnya
+                    </h2>
+                    <div class="archive-list">
+                        
+        <a href="../arsip/2026-12-09-pagi.html" class="archive-item active">
+            <span class="archive-date">2026-12-09</span>
+            <span class="archive-badge badge-pagi">Sesi Pagi</span>
+        </a>
+        
+        <a href="../arsip/2026-12-09-siang.html" class="archive-item ">
+            <span class="archive-date">2026-12-09</span>
+            <span class="archive-badge badge-siang">Sesi Siang</span>
+        </a>
+        
+        <a href="../arsip/2026-12-08-siang.html" class="archive-item ">
+            <span class="archive-date">2026-12-08</span>
+            <span class="archive-badge badge-siang">Sesi Siang</span>
+        </a>
+        
+        <a href="../arsip/2026-12-08-pagi.html" class="archive-item ">
+            <span class="archive-date">2026-12-08</span>
+            <span class="archive-badge badge-pagi">Sesi Pagi</span>
+        </a>
+        
+        <a href="../arsip/2026-12-07-pagi.html" class="archive-item ">
+            <span class="archive-date">2026-12-07</span>
+            <span class="archive-badge badge-pagi">Sesi Pagi</span>
+        </a>
+        
+        <a href="../arsip/2026-12-04-siang.html" class="archive-item ">
+            <span class="archive-date">2026-12-04</span>
+            <span class="archive-badge badge-siang">Sesi Siang</span>
+        </a>
+        
+        <a href="../arsip/2026-12-04-pagi.html" class="archive-item ">
+            <span class="archive-date">2026-12-04</span>
+            <span class="archive-badge badge-pagi">Sesi Pagi</span>
+        </a>
+        
+        <a href="../arsip/2026-12-03-siang.html" class="archive-item ">
+            <span class="archive-date">2026-12-03</span>
+            <span class="archive-badge badge-siang">Sesi Siang</span>
+        </a>
+        
+        <a href="../arsip/2026-12-03-pagi.html" class="archive-item ">
+            <span class="archive-date">2026-12-03</span>
+            <span class="archive-badge badge-pagi">Sesi Pagi</span>
+        </a>
+        
+        <a href="../arsip/2026-12-02-siang.html" class="archive-item ">
+            <span class="archive-date">2026-12-02</span>
+            <span class="archive-badge badge-siang">Sesi Siang</span>
+        </a>
+        
+                    </div>
+                </div>
+            </aside>
+        </main>
+
+        <!-- Footer & Disclaimer -->
+        <footer class="dashboard-footer">
+            <div class="disclaimer">
+                ⚠️ <strong>Catatan:</strong> Ringkasan dan sentimen dibuat otomatis oleh AI dari judul berita, bisa keliru. Bukan rekomendasi jual/beli saham.
+            </div>
+            <p>Dashboard Berita Saham IDX • Diperbarui otomatis via GitHub Actions & Gemini API</p>
+        </footer>
+    </div>
+
+    <!-- JavaScript Murni: Paginasi Berita, Pencarian & Filter Instan -->
+    <script>
+        const NEWS_PAGE_SIZE = 4;
+        const IS_ARCHIVE_VIEW = false;
+        const ARCHIVE_MONTHS = [];
+        const ARCHIVE_DATA_DIR = 'data/berita-lama';
+        const SHOW_CATEGORY = true;  // di Makro kartu = topik, label kategori tidak perlu
+        const TODAY_START = '';
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.getElementById('searchInput');
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const container = document.getElementById('stockCardsContainer');
+            let cards = [];
+            let currentFilter = 'all';
+
+            const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]);
+
+            // ===== Paginasi berita per emiten =====
+            function pageCount(card) {
+                return Math.max(1, Math.ceil(card._items.length / NEWS_PAGE_SIZE));
+            }
+
+            function showPage(card, page) {
+                page = Math.max(0, Math.min(page, pageCount(card) - 1));
+                card._page = page;
+                card._items.forEach((li, i) => {
+                    if (Math.floor(i / NEWS_PAGE_SIZE) === page) {
+                        li.removeAttribute('hidden');
+                    } else {
+                        li.setAttribute('hidden', 'until-found');
+                    }
+                });
+                renderPager(card);
+            }
+
+            function renderPager(card) {
+                if (!card._pager) return;
+                const total = pageCount(card), page = card._page;
+                // Nomor halaman ringkas: 1 … (p-1) p (p+1) … N
+                const nums = [...new Set([0, page - 1, page, page + 1, total - 1])]
+                    .filter(p => p >= 0 && p < total).sort((a, b) => a - b);
+                let html = `<button type="button" class="pager-btn" data-page="${page - 1}" ${page === 0 ? 'disabled' : ''} aria-label="Halaman sebelumnya">‹</button>`;
+                nums.forEach((p, i) => {
+                    if (i > 0 && p - nums[i - 1] > 1) html += '<span class="pager-gap">…</span>';
+                    html += `<button type="button" class="pager-btn${p === page ? ' active' : ''}" data-page="${p}">${p + 1}</button>`;
+                });
+                html += `<button type="button" class="pager-btn" data-page="${page + 1}" ${page === total - 1 ? 'disabled' : ''} aria-label="Halaman berikutnya">›</button>`;
+                card._pager.innerHTML = html;
+            }
+
+            function setupCard(card) {
+                const list = card.querySelector('.news-list');
+                card._items = Array.from(list.children);
+                card._titles = card._items.map(li => li.querySelector('.news-link').textContent.toLowerCase());
+                if (card._items.length > NEWS_PAGE_SIZE) {
+                    card._pager = document.createElement('nav');
+                    card._pager.className = 'pager';
+                    card._pager.setAttribute('aria-label', 'Halaman berita ' + card.dataset.code);
+                    list.after(card._pager);
+                    card._pager.addEventListener('click', e => {
+                        const btn = e.target.closest('.pager-btn');
+                        if (!btn || btn.disabled) return;
+                        delete card.dataset.autoPage;
+                        showPage(card, Number(btn.dataset.page));
+                    });
+                    // Ctrl+F menemukan berita di halaman lain -> pindah ke halaman tersebut
+                    card._items.forEach((li, i) => li.addEventListener('beforematch', () => showPage(card, Math.floor(i / NEWS_PAGE_SIZE))));
+                }
+                showPage(card, 0);
+            }
+
+            // Fallback untuk browser tanpa dukungan hidden="until-found": tampilkan semua berita saat Ctrl+F ditekan
+            if (!('onbeforematch' in document.body)) {
+                document.addEventListener('keydown', e => {
+                    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'f') {
+                        cards.forEach(card => card._items.forEach(li => li.removeAttribute('hidden')));
+                    }
+                });
+            }
+
+            // ===== Pencarian & filter =====
+            function applyFilters() {
+                const query = searchInput.value.toLowerCase().trim();
+
+                cards.forEach(card => {
+                    const code = card.dataset.code.toLowerCase();
+                    const name = card.dataset.name.toLowerCase();
+                    const hasBuyback = card.dataset.hasBuyback === 'true';
+                    const hasPP = card.dataset.hasPp === 'true';
+                    const hasLapkeu = card.dataset.hasLapkeu === 'true';
+                    const categories = (card.dataset.categories || '').split('|');
+                    const titleHit = query ? card._titles.findIndex(t => t.includes(query)) : -1;
+
+                    const matchesSearch = !query || code.includes(query) || name.includes(query) || titleHit >= 0
+                        || (query === 'buyback' && hasBuyback)
+                        || (query.includes('placement') && hasPP)
+                        || ((query === 'lapkeu' || query.includes('laporan keuangan')) && hasLapkeu);
+
+                    // Lompat ke halaman berisi berita yang cocok; kembali ke halaman 1 saat pencarian berubah
+                    if (titleHit >= 0) {
+                        card.dataset.autoPage = '1';
+                        showPage(card, Math.floor(titleHit / NEWS_PAGE_SIZE));
+                    } else if (card.dataset.autoPage) {
+                        delete card.dataset.autoPage;
+                        showPage(card, 0);
+                    }
+
+                    let matchesFilter;
+                    if (currentFilter === 'all') matchesFilter = true;
+                    else if (currentFilter === 'buyback') matchesFilter = hasBuyback;
+                    else if (currentFilter === 'pp') matchesFilter = hasPP;
+                    else if (currentFilter === 'lapkeu') matchesFilter = hasLapkeu;
+                    else matchesFilter = card.dataset.sentiment === currentFilter || categories.includes(currentFilter);
+
+                    card.classList.toggle('hidden', !(matchesSearch && matchesFilter));
+                });
+            }
+
+            function initCards() {
+                cards = Array.from(container.querySelectorAll('.stock-card'));
+                cards.forEach(setupCard);
+                applyFilters();
+            }
+
+            searchInput.addEventListener('input', applyFilters);
+
+            filterButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    filterButtons.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    currentFilter = this.getAttribute('data-filter');
+                    applyFilters();
+                });
+            });
+
+            // ===== Berita Lama / Makro: data dimuat per bulan dari ARCHIVE_DATA_DIR/YYYY-MM.json =====
+            function buildLamaCards(data) {
+                const groups = {};
+                data.items.forEach(n => n.codes.forEach(code => (groups[code] = groups[code] || []).push(n)));
+                const codes = Object.keys(groups).sort((a, b) => groups[b].length - groups[a].length || a.localeCompare(b));
+
+                container.innerHTML = codes.length ? codes.map(code => {
+                    const items = groups[code];
+                    const name = data.names[code] || code;
+                    const cats = [...new Set(items.map(n => n.category))];
+                    const lis = items.map((n, i) => `
+                        <li class="news-item"${i >= NEWS_PAGE_SIZE ? ' hidden="until-found"' : ''}>
+                            <a href="${esc(n.link)}" target="_blank" rel="noopener noreferrer" class="news-link">${esc(n.title)}</a>
+                            <div class="news-meta">
+                                ${SHOW_CATEGORY ? `<span class="cat-tag">${esc(n.category)}</span>` : ''}
+                                <span class="news-source">${esc(n.source)}</span>
+                                <span class="news-dot">•</span>
+                                <span class="news-time">${esc(n.pub_date_str)}</span>
+                            </div>
+                        </li>`).join('');
+                    return `
+                    <article class="stock-card" data-code="${esc(code)}" data-name="${esc(name.toLowerCase())}" data-sentiment="" data-categories="${esc(cats.join('|'))}" data-has-buyback="false" data-has-pp="false" data-has-lapkeu="${cats.includes('Laporan Keuangan')}">
+                        <div class="card-top">
+                            <div class="ticker-group">
+                                <span class="ticker-code">${esc(code)}</span>
+                                <span class="company-name" title="${esc(name)}">${esc(name)}</span>
+                            </div>
+                            <div class="badge-group">
+                                <span class="count-badge">${items.length} Berita</span>
+                            </div>
+                        </div>
+                        <div class="card-news-section">
+                            <div class="section-label">Berita Terkait:</div>
+                            <ul class="news-list">${lis}</ul>
+                        </div>
+                    </article>`;
+                }).join('') : '<div class="empty-state">Belum ada berita di periode ini.</div>';
+
+                // Statistik, top 5, dan jumlah emiten per kategori
+                document.getElementById('statNews').textContent = data.items.length;
+                document.getElementById('statStocks').textContent = codes.length;
+                document.getElementById('statSources').textContent = new Set(data.items.map(n => n.source)).size;
+                const max = codes.length ? groups[codes[0]].length : 1;
+                document.getElementById('topRanks').innerHTML = codes.slice(0, 5).map(code => `
+                    <div class="rank-item">
+                        <div class="rank-info">
+                            <span class="rank-ticker">${esc(code)}</span>
+                            <span class="rank-count">${groups[code].length} berita</span>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-bar" style="width: ${Math.round(groups[code].length / max * 100)}%"></div>
+                        </div>
+                    </div>`).join('');
+                filterButtons.forEach(btn => {
+                    const f = btn.dataset.filter;
+                    btn.querySelector('.filter-count').textContent = f === 'all'
+                        ? codes.length
+                        : codes.filter(c => groups[c].some(n => n.category === f)).length;
+                });
+            }
+
+            async function fetchMonth(month) {
+                const res = await fetch(`${ARCHIVE_DATA_DIR}/${month}.json`);
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                return res.json();
+            }
+
+            async function loadMonth(month) {
+                document.querySelectorAll('.month-btn').forEach(b => b.classList.toggle('active', b.dataset.month === month));
+                container.innerHTML = '<div class="empty-state">Memuat berita…</div>';
+                try {
+                    if (month === 'today') {
+                        // "Hari Ini": berita sejak awal sesi pagi hari ini (bisa melintasi pergantian bulan)
+                        const start = new Date(TODAY_START);
+                        const months = [...new Set([TODAY_START.slice(0, 7), ARCHIVE_MONTHS[0]])].filter(m => ARCHIVE_MONTHS.includes(m));
+                        const parts = await Promise.all(months.map(fetchMonth));
+                        const items = parts.flatMap(p => p.items).filter(n => new Date(n.pub_datetime) >= start);
+                        buildLamaCards({ names: parts[0] ? parts[0].names : {}, items });
+                    } else {
+                        buildLamaCards(await fetchMonth(month));
+                    }
+                } catch (e) {
+                    container.innerHTML = `<div class="empty-state">Gagal memuat berita ${esc(month)} (${esc(e.message)}).</div>`;
+                }
+                initCards();
+            }
+
+            if (IS_ARCHIVE_VIEW) {
+                document.querySelectorAll('.month-btn').forEach(b => b.addEventListener('click', () => loadMonth(b.dataset.month)));
+                if (ARCHIVE_MONTHS.length) {
+                    loadMonth(document.querySelector('.month-btn[data-month="today"]') ? 'today' : ARCHIVE_MONTHS[0]);
+                } else {
+                    container.innerHTML = '<div class="empty-state">Belum ada berita.</div>';
+                }
+            } else {
+                initCards();
+            }
+        });
+    </script>
+</body>
+</html>
